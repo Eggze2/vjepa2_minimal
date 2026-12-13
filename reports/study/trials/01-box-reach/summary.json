@@ -1,0 +1,75 @@
+{
+  "task": "reach",
+  "case": "01-box",
+  "seed": 85201,
+  "policy": "visual",
+  "settings": {
+    "source_xy": [
+      0.49,
+      -0.09
+    ],
+    "target_xy": [
+      0.49,
+      0.09
+    ],
+    "start_xyz": [
+      0.49,
+      0.0,
+      0.2
+    ],
+    "gripper": "robotiq",
+    "kind": "box",
+    "camera_azimuth": -65
+  },
+  "mujoco_version": "4.1.0",
+  "schedule": [
+    [
+      "reach",
+      4
+    ]
+  ],
+  "initial_condition": "table",
+  "decisions": 4,
+  "simulation_seconds": 3.249999999999836,
+  "wall_seconds": 406.17908577108756,
+  "planning_seconds": 403.33014347509015,
+  "evaluation": {
+    "task": "reach",
+    "duration_s": 3.249999999999836,
+    "sample_count": 66,
+    "wall_duration_s": 406.17908577108756,
+    "initial_tcp_xyz_m": [
+      0.4899997445726463,
+      3.2010019995938407e-13,
+      0.1999998298519131
+    ],
+    "final_tcp_xyz_m": [
+      0.425875726624356,
+      -0.06402978303801951,
+      0.1776546926781726
+    ],
+    "target_tcp_xyz_m": [
+      0.43,
+      -0.07,
+      0.165
+    ],
+    "error_measure": "tcp_to_goal_xyz",
+    "initial_error_mm": 98.61519882092455,
+    "min_error_mm": 11.69963005264943,
+    "final_error_mm": 14.587472989834822,
+    "checks": {
+      "tcp_within_target": true
+    },
+    "success": true
+  },
+  "search": {
+    "samples": 800,
+    "rounds": 10,
+    "elites": 10,
+    "batch": 8,
+    "max_step": 0.075
+  },
+  "weights": "official-vjepa2-ac",
+  "gpu": "NVIDIA GeForce RTX 2070",
+  "peak_gpu_mib": 4191.2822265625
+}

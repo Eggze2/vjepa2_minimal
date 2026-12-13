@@ -1,0 +1,150 @@
+{
+  "task": "grasp",
+  "case": "01-box",
+  "seed": 85201,
+  "policy": "visual",
+  "settings": {
+    "source_xy": [
+      0.49,
+      -0.09
+    ],
+    "target_xy": [
+      0.49,
+      0.09
+    ],
+    "start_xyz": [
+      0.49,
+      0.0,
+      0.2
+    ],
+    "gripper": "robotiq",
+    "kind": "box",
+    "camera_azimuth": -65
+  },
+  "mujoco_version": "4.1.0",
+  "schedule": [
+    [
+      "grasp",
+      8
+    ]
+  ],
+  "initial_condition": "table",
+  "decisions": 8,
+  "simulation_seconds": 5.84999999999955,
+  "wall_seconds": 803.3267749260413,
+  "planning_seconds": 798.5199478799477,
+  "evaluation": {
+    "task": "grasp",
+    "duration_s": 5.84999999999955,
+    "sample_count": 118,
+    "wall_duration_s": 803.3267749260413,
+    "source_xy_m": [
+      0.49,
+      -0.09
+    ],
+    "target_xy_m": [
+      0.49,
+      -0.09
+    ],
+    "final_xy_m": [
+      0.4988779645528456,
+      -0.08726772277244402
+    ],
+    "error_measure": "tcp_to_initial_cube_xy",
+    "final_bottom_height_mm": -2.2960259349275174,
+    "final_lift_from_start_mm": -2.226470741464759,
+    "peak_lift_while_held_mm": 0.07735039975599253,
+    "initial_bilateral_grip": false,
+    "final_bilateral_grip": true,
+    "ever_bilateral_grip": true,
+    "final_cmd_closed": true,
+    "initial_tcp_xyz_m": [
+      0.4899997445726463,
+      3.2010019995938407e-13,
+      0.1999998298519131
+    ],
+    "final_tcp_xyz_m": [
+      0.4988779645528456,
+      -0.08726772277244402,
+      0.03330333079386877
+    ],
+    "final_cube_xyz_m": [
+      0.4920048920318462,
+      -0.09692545429256635,
+      0.02315025139897586
+    ],
+    "step_4": {
+      "time_s": 2.5999999999999077,
+      "window_s": 0.49999999999994493,
+      "tcp_z_mm": 38.96883031443024,
+      "object_z_mm": 24.03278809724266,
+      "tcp_minus_object_xyz_mm": [
+        7.988199507579951,
+        7.785790248045349,
+        14.936042217187584
+      ],
+      "tcp_to_object_xy_mm": 11.154813362824976,
+      "tcp_to_initial_object_xy_mm": 9.036670008501082,
+      "gripper_width_mm": 49.20685081565637,
+      "target_closedness": 0.6864588856697083,
+      "cmd_closed": true,
+      "bilateral_contact": true,
+      "relative_drift_mm": 9.84158227871113,
+      "checks": {
+        "started_on_table": true,
+        "sustained_bilateral_contact": false,
+        "stable_relative_position": false
+      },
+      "success": false
+    },
+    "final": {
+      "time_s": 5.84999999999955,
+      "window_s": 0.49999999999994493,
+      "tcp_z_mm": 33.30333079386877,
+      "object_z_mm": 23.15025139897586,
+      "tcp_minus_object_xyz_mm": [
+        6.87307252099939,
+        9.657731520122336,
+        10.15307939489291
+      ],
+      "tcp_to_object_xy_mm": 11.853729539418444,
+      "tcp_to_initial_object_xy_mm": 9.288896244969276,
+      "gripper_width_mm": 51.28014936241516,
+      "target_closedness": 0.6600237488746643,
+      "cmd_closed": true,
+      "bilateral_contact": true,
+      "relative_drift_mm": 0.6986085197950778,
+      "checks": {
+        "started_on_table": true,
+        "sustained_bilateral_contact": true,
+        "stable_relative_position": true
+      },
+      "success": true
+    },
+    "ever_finger_contact": true,
+    "transient_bilateral_contact": false,
+    "final_error_xy_mm": [
+      8.877964552845619,
+      2.7322772275559792
+    ],
+    "initial_error_mm": 90.00000000068256,
+    "min_error_mm": 4.130353041130019,
+    "final_error_mm": 9.288896244969276,
+    "checks": {
+      "started_on_table": true,
+      "sustained_bilateral_contact": true,
+      "stable_relative_position": true
+    },
+    "success": true
+  },
+  "search": {
+    "samples": 800,
+    "rounds": 10,
+    "elites": 10,
+    "batch": 8,
+    "max_step": 0.075
+  },
+  "weights": "official-vjepa2-ac",
+  "gpu": "NVIDIA GeForce RTX 2070",
+  "peak_gpu_mib": 4191.2822265625
+}

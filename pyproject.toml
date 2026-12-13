@@ -16,7 +16,7 @@ test = ["pytest"]
 
 [project.scripts]
 vjepa2-train = "vjepa2.training.cli:main"
-franka-demo = "franka_demo.run:main"
+franka-demo = "franka_demo.study:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

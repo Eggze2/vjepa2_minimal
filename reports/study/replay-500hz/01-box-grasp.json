@@ -1,0 +1,23 @@
+{
+  "name": "01-box-grasp",
+  "replayed_actions": 8,
+  "physics_hz": 500,
+  "includes_settling": true,
+  "samples": 2926,
+  "matched_20hz_samples": 118,
+  "max_position_or_aperture_error_mm": 0.0,
+  "first_bilateral_s": 2.224,
+  "no_table_contact_samples": 1,
+  "last_half_second": {
+    "samples": 251,
+    "bilateral_samples": 251,
+    "both_normal_forces_positive_samples": 251,
+    "supported_samples": 251,
+    "max_relative_drift_mm": 0.7017403447698909,
+    "mean_normal_load_N": {
+      "left": 3.356389580368297,
+      "right": 40.217334647960975,
+      "table": 42.75432122451327
+    }
+  }
+}

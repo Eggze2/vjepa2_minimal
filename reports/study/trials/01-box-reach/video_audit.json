@@ -1,0 +1,41 @@
+{
+  "trace": "trace.csv",
+  "time_origin": "First observation on each clock",
+  "last_wall_s": 406.17908577108756,
+  "elapsed_sim_s": 3.249999999999836,
+  "simulation": {
+    "video": "simulation.mp4",
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "width": 1232,
+    "height": 844,
+    "fps": 20,
+    "frames": 66,
+    "video_duration_s": 3.3,
+    "last_pts_s": 3.25,
+    "max_pts_error_s": 1.638689184346731e-13,
+    "sha256": "ed7e023d027cc88a1033e5008ad7ac835105560abb40ef055e3321567ead0ba8",
+    "preview_frames": [
+      0,
+      11,
+      65
+    ]
+  },
+  "wall_clock": {
+    "video": "wall-clock.mp4",
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "width": 1232,
+    "height": 844,
+    "fps": 20,
+    "frames": 8125,
+    "video_duration_s": 406.25,
+    "last_pts_s": 406.2,
+    "max_pts_error_s": 0.0,
+    "sha256": "92520dc7a845b09069f40fd4ab8e58a5deb3816bec848bab47f9027249886556",
+    "sampling": "Latest captured observation at each wall-clock frame time",
+    "final_observation_first_pts_s": 406.2,
+    "distinct_observations": 49
+  },
+  "offline_export_seconds": 17.185273435083218
+}

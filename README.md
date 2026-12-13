@@ -1,16 +1,34 @@
 # V-JEPA 2 and visual planning with Franka
 
-Run a Franka Panda pick-and-place experiment in MuJoCo using the released V-JEPA 2-AC weights. The local PyTorch package implements the ViT-g/16 encoder, masked prediction, action-conditioned (AC) prediction and cross-entropy method (CEM) planning. The demo uses these modules directly. [Paper](https://arxiv.org/abs/2506.09985) · [Meta reference implementation](https://github.com/facebookresearch/vjepa2) · [Source guide](#source-guide) · [Training](#train-both-stages)
+This repository implements V-JEPA 2 video pretraining, action-conditioned (AC) prediction and visual model predictive control (MPC). The MuJoCo experiment uses the full ViT-g/16 and the released V-JEPA 2-AC weights. [Paper](https://arxiv.org/abs/2506.09985) · [Meta reference](https://github.com/facebookresearch/vjepa2) · [Deployment](#deploy-from-a-clean-machine) · [Source guide](#source-guide) · [Training](#train-both-stages)
 
 ## Franka demo
 
-**Trial A at 1× simulation speed** · 20 fps · 11.45 s · [Download the original MP4](docs/media/pick-place.mp4?raw=true)
+**13 December 2026 · 2 of 100 trials scored.** These are the first two trials in [registration order](reports/study/manifest.json). Independent carry was in progress at the cutoff. The snapshot contains no completed pick-and-place trial.
 
-![Franka Panda grasps the red cube, lifts it, moves it to the green target, releases it and retracts. The side panel shows simulation time, control source and placement error.](docs/media/pick-place.webp)
+| Reach · 4 decisions | Tabletop grasp · 8 decisions |
+|:---:|:---:|
+| [![Reach trial at simulation speed](docs/media/01-box-reach.webp)](reports/study/trials/01-box-reach/simulation.mp4) | [![Tabletop contact trial at simulation speed](docs/media/01-box-grasp.webp)](reports/study/trials/01-box-grasp/simulation.mp4) |
+| TCP error fell from 98.62 to **14.59 mm** in 3D. | Both fingers remained in contact during the last 0.5 s. Relative drift was **0.70 mm**. |
+| [Wall clock · 406.18 s](reports/study/trials/01-box-reach/wall-clock.mp4) · [Score](reports/study/trials/01-box-reach/summary.json) | [Wall clock · 803.33 s](reports/study/trials/01-box-grasp/wall-clock.mp4) · [Score](reports/study/trials/01-box-grasp/summary.json) |
 
-The preview shows all 229 frames, from the initial pose until the cube settles **0.475 mm** from the target center. [Compare trial results](#acceptance-results)
+The previews show all frames at **1× simulation speed**. Physics pauses during inference. The elapsed-time recordings above hold the latest observation during each planning call, about 100 seconds on the RTX 2070.
 
-**What the model controls.** Given a camera image, a goal image and the measured hand state, CEM compares the visual consequences of candidate motions. It selects signed Z movements during lifting and signed Y movements during transport. The task code supplies the stage goals and known cube coordinates. Geometry and gripper controllers handle approach, grasp, residual XY alignment, placement, release and retraction. The simulation scores the settled cube after release.
+The box stayed supported by the table throughout the final half-second. The 500 Hz replay measured a mean table normal load of **42.75 N** for an 80 g box. This suggests substantial downward pressure. Passing the contact check leaves the ability to lift and transfer the box unproven.
+
+[Snapshot and CPU verification](reports/study/README.md) · [Trial scores](reports/study/results.csv) · [Commands and measured displacements](reports/study/decisions.csv) · [Run the experiment](#deploy-from-a-clean-machine)
+
+### What the planner controls
+
+The [registered evaluation](#registered-evaluation) runs the released V-JEPA 2-AC model on a simulated Panda arm with a **Robotiq 2F-85**. The first layout uses these offline grasp images as planning inputs.
+
+| Box | Hollow cup | Cube |
+|:---:|:---:|:---:|
+| ![Box grasp reference](docs/media/reference-box.png) | ![Cup grasp reference](docs/media/reference-cup.png) | ![Cube grasp reference](docs/media/reference-cube.png) |
+
+**Decision boundary.** At every step the planner receives a 256 × 256 camera image, a pre-encoded RGB goal and the measured seven-dimensional hand state. It has no scene handle, object coordinates, contact flags, task label or phase-specific action masks. The same planner chooses XYZ translation and gripper change throughout. The robot maintains a downward orientation and tracks the command using inverse kinematics and joint position control. Each object is a free body. Contact, object pose and target coordinates go to the observer and offline scorer.
+
+The task supplies pre-recorded images and a fixed number of decisions per image. This is a goal-conditioned experiment with human-specified subgoals. Independent grasp uses one image for all eight decisions. Full placement uses three images over 18 decisions. The independent carry test starts with an object already held. See [the experimental protocol](#experimental-protocol) for the reset and scoring rules.
 
 ## Deploy from a clean machine
 
@@ -20,7 +38,7 @@ Follow steps 1–6 in order using **Bash on Ubuntu 24.04 x86-64**. Use one termi
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y ca-certificates curl git ffmpeg fonts-dejavu-core \
+sudo apt-get install -y ca-certificates curl git gzip diffutils ffmpeg fonts-dejavu-core \
   libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglfw3 libglib2.0-0t64
 ffmpeg -hide_banner -encoders 2>/dev/null | grep libx264
 ffprobe -version | head -n 1
@@ -37,29 +55,43 @@ sudo reboot
 
 After logging back in, check `nvidia-smi` again. The locked Linux wheels supply the CUDA 12.8 runtime, so the host needs a compatible NVIDIA driver. There is no separate CUDA toolkit build step. [PyTorch binaries](https://pytorch.org/get-started/previous-versions/)
 
-### 2. Install uv, clone the branch and create the environment
+### 2. Install uv and create the environment
+
+Install uv and create a projects directory.
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 uv --version
 mkdir -p "$HOME/projects"
+```
+
+Clone the experiment branch. If you already have this revision locally, change to its project root.
+
+```bash
 cd "$HOME/projects"
 git clone --branch franka_demo --single-branch https://github.com/Eggze2/vjepa2_minimal.git
 cd vjepa2_minimal
+```
+
+Create the environment in the selected project root.
+
+```bash
+unset PYTHONPATH
 uv python install 3.12
 uv --no-config sync --locked --python 3.12 --all-extras
 ```
 
 [uv](https://docs.astral.sh/uv/getting-started/installation/) creates `.venv` and installs the project, PyTorch 2.9.1, MuJoCo 4.1.0, video support and tests from [uv.lock](uv.lock). The sync command ignores local uv configuration files and uses the public PyPI lock. All later commands use `uv run --no-sync` to reuse this environment with all extras installed. Run the sync command again after a lockfile change. [uv project workflow](https://docs.astral.sh/uv/guides/projects/)
 
-### 3. Set the runtime paths and fetch the Panda assets
+### 3. Set the runtime paths and fetch the robot assets
 
 Run every remaining block **from the repository root**. Keep downloaded assets and generated outputs under the ignored `runs/` directory. The following settings select Mesa software EGL for headless rendering while PyTorch uses the NVIDIA GPU.
 
 ```bash
 mkdir -p runs/assets
 cat > runs/env.sh <<'BASH'
+unset PYTHONPATH
 export MUJOCO_GL=egl
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 MUJOCO_EGL_DEVICE_ID="$(PYOPENGL_PLATFORM=egl uv run --no-sync python - <<'PY'
@@ -74,24 +106,26 @@ PY
 )"
 export MUJOCO_EGL_DEVICE_ID
 export PANDA_XML="$PWD/runs/assets/mujoco_menagerie/franka_emika_panda/panda.xml"
+export ROBOTIQ_XML="$PWD/runs/assets/mujoco_menagerie/robotiq_2f85/2f85.xml"
 export VJEPA2_WEIGHTS="$PWD/runs/assets/official-vjepa2-ac"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 BASH
 source runs/env.sh
 ```
 
-Fetch only the [Panda XML, meshes and license](https://github.com/google-deepmind/mujoco_menagerie/tree/251ca9e84a27c49f133f9513dae878fa2d2f6f7d/franka_emika_panda) from the tested MuJoCo Menagerie revision. Run this block once in a new checkout.
+Fetch the [Robotiq 2F-85](https://github.com/google-deepmind/mujoco_menagerie/tree/251ca9e84a27c49f133f9513dae878fa2d2f6f7d/robotiq_2f85) and [Panda XML, meshes and license](https://github.com/google-deepmind/mujoco_menagerie/tree/251ca9e84a27c49f133f9513dae878fa2d2f6f7d/franka_emika_panda) from the tested MuJoCo Menagerie revision. Run this block once in a new checkout.
 
 ```bash
 menagerie="$PWD/runs/assets/mujoco_menagerie"
 git init -q "$menagerie"
 git -C "$menagerie" remote add origin https://github.com/google-deepmind/mujoco_menagerie.git
 git -C "$menagerie" sparse-checkout set --no-cone \
-  /franka_emika_panda/panda.xml /franka_emika_panda/assets/ /franka_emika_panda/LICENSE
+  /franka_emika_panda/panda.xml /franka_emika_panda/assets/ /franka_emika_panda/LICENSE /robotiq_2f85/
 git -C "$menagerie" fetch --depth=1 --filter=blob:none origin \
   251ca9e84a27c49f133f9513dae878fa2d2f6f7d
 git -C "$menagerie" checkout --detach FETCH_HEAD
 test -s "$PANDA_XML"
+test -s "$ROBOTIQ_XML"
 ```
 
 ### 4. Verify CUDA and render one frame
@@ -105,7 +139,7 @@ from importlib.metadata import version
 print("PyTorch", torch.__version__, "CUDA", torch.version.cuda)
 print("GPU", torch.cuda.get_device_name(0))
 print("MuJoCo", version("mujoco"))
-scene = Scene(camera_azimuth=-45.0)
+scene = Scene(camera_azimuth=-65.0, gripper="robotiq", kind="cup")
 print("RGB", scene.rgb().shape, "state", scene.state().shape)
 scene.close()
 PY
@@ -133,44 +167,133 @@ SHA
 
 The converter checks parameter names and shapes on CPU. Expect 484 encoder tensors and 300 predictor tensors. Both checksum lines should end in `OK`. Keep both converted files together in `$VJEPA2_WEIGHTS`. You can skip the download and conversion on subsequent runs.
 
-### 6. Run and score the three trials
+### 6. Prepare the registered goals and run one trial
+
+Use the saved camera selection for the published study. Goal preparation runs on CPU and takes about a minute. It creates a new set of image goals and initial carry states. Keep this directory for the rest of the study. To repeat camera selection, follow [Prepare and measure](#prepare-and-measure) in a separate directory.
 
 ```bash
-uv run --no-sync franka-demo --suite --out runs/franka --video
-for trial in A B C; do
-  uv run --no-sync python -m franka_demo.evaluate "runs/franka/$trial/trace.csv"
-done
-ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
-  -of default=noprint_wrappers=1 runs/franka/A/pick-place.mp4
+study=runs/study
+mkdir -p "$study/camera"
+cp reports/study/camera.json "$study/camera/selection.json"
+uv run --no-sync python examples/record_goals.py --study "$study"
+cmp reports/study/manifest.json "$study/manifest.json"
+uv run --no-sync franka-demo --root "$study" --trial 01-box-reach
+cat "$study/trials/01-box-reach/summary.json"
 ```
 
-Each trial uses a fixed start, goal and seed. Look for `"success": true` in **each** evaluation. The four checks cover bilateral lift, release with gripper clearance, stable table contact, and a final horizontal error of at most 20 mm. The independent scorer reads the recorded trajectory, so it can also be run later without loading the model.
+The comparison checks the full list of trials and SHA-256 digests of all 180 generated files. Different renderers or assets can change pixels. In that case, review the differences before comparing results with the published run. Inference uses the manifest generated for your local assets.
 
-| Output under `runs/franka/` | Contents |
+To run just one box placement, supply its identifier from the [manifest](reports/study/manifest.json). It takes 18 decisions, roughly 30 minutes at the measured planning speed. The task always starts with the object on the table.
+
+```bash
+uv run --no-sync franka-demo --root runs/study --trial 01-box-pick-place
+```
+
+Open `runs/study/index.html` locally. Expand a trial to see the goal, observations, scores and videos. Output paths are `runs/study/trials/<trial-name>/`. Each completed trial is skipped when the study resumes.
+
+| File | What to inspect |
 |---|---|
-| `A/pick-place.mp4` | Continuous 20 fps recording of trial A. In suite mode only A is recorded. |
-| `A/summary.json`, `B/summary.json`, `C/summary.json` | Success checks, final error in millimetres, stage stops, timing and peak CUDA memory. |
-| `{A,B,C}/actions.jsonl` | Per-action controller, before/after state and, for CEM actions, candidates and energies. |
-| `{A,B,C}/trace.csv` | Per-frame poses, contacts, velocities and controller attribution. |
+| `goal-*.png`, `obs-*.png`, `final.png` | Goal frames, actual inputs at each decision, and the final camera view. |
+| `actions.jsonl` | State, candidate actions and visual costs per CEM round, issued mean, its predicted cost, and planning and cycle times. |
+| `trace.csv` | Measurements on both clocks, including TCP, cube, finger contacts and velocities. Generic reach also requires the target XYZ from the manifest. The cube_* fields refer to the tracked object for all shapes. |
+| `summary.json` | Task, layout, seed, search parameters, timings, minimum and final error, checks and success. |
+| `simulation.mp4` | All simulated samples at 20 fps. Physics pauses during inference. |
+| `wall-clock.mp4` | The latest available observer frame at each 50 ms of elapsed time. The wall clock advances during model computation. |
+| `video_audit.json`, `preview.png` | Timing checks and hashes for both movies, plus three stills. |
 
-### Run again or choose a new target
+## Registered evaluation
 
-In a fresh terminal restore the runtime variables first. Change the checkout path if you cloned elsewhere. Use a new output directory to keep the previous run. Source and target XY coordinates are in metres in the robot base frame.
+The [protocol](src/franka_demo/protocol.py) specifies ten different placements, initial hand positions and seeds. Each layout contributes one free-space reach plus grasp, carry and pick-and-place for **each** shape. That yields 100 trials, 1,120 planning calls and 8,960,000 scored samples before the extra measurement of the final mean. The registered trials all use the paper budget. At around 101 s per call on the tested RTX 2070, allow roughly 32 hours of computation, plus rendering and exports. Keep plenty of disk space for 200 videos and the candidate logs. Use the same terminal as in setup step 6 or source `runs/env.sh` again from the project root.
+
+### Prepare and measure
+
+These optional diagnostics repeat the measurements in a fresh directory, separate from the study in step 6. Mechanics, camera selection, representation tests and one-step search comparisons each have separate records. The registration command hashes the image goals and carry snapshots and writes the trial manifest before the manipulation evaluations.
 
 ```bash
-export PATH="$HOME/.local/bin:$PATH"
-cd "$HOME/projects/vjepa2_minimal"
 source runs/env.sh
-uv run --no-sync franka-demo --source 0.49 -0.09 --target 0.49 0.09 \
-  --seed 74101 --out runs/custom --video
-uv run --no-sync python -m franka_demo.evaluate runs/custom/trace.csv
+study=runs/diagnostics
+uv run --no-sync python -m pytest -q
+uv run --no-sync python examples/check_grippers.py --out "$study/mechanics"
+uv run --no-sync python examples/select_camera.py --out "$study/camera"
+uv run --no-sync python examples/record_goals.py --study "$study"
+angle=$(uv run --no-sync python -c 'import json,sys; print(json.load(open(sys.argv[1]))["azimuth"])' "$study/camera/selection.json")
+uv run --no-sync python examples/audit_interactions.py --camera "$angle" --out "$study/matched"
+uv run --no-sync python examples/compare_search.py --study "$study"
+sha256sum "$study/manifest.json"
 ```
 
-To run the regression tests from the same checkout, use the following command.
+### Run and review
+
+To continue the study from step 6, run the following command. It processes all unscored trials in registration order. A fresh registration under `runs/diagnostics` can also serve as its own study root.
 
 ```bash
-uv run --no-sync python -m pytest -q
+source runs/env.sh
+uv run --no-sync franka-demo --root runs/study
 ```
+
+The runner writes `runs/study/index.html`, `results.csv`, `results.json` and `status.json` after each decision. Refresh the local HTML to see trial details, measured errors and both video links as they become available. Intermediate videos can still be encoding on the CPU. A pending attempt is excluded from all success rates. Identical seeds pair independent grasp and placement starts. Observations from these shared starts are correlated.
+
+To continue an interrupted batch, run the last command again after the previous process has stopped. Completed successes and failures stay in place. The runner archives partial directories under `interrupted/` and restarts the corresponding trial with its original seed. It cannot restore an interrupted video export from an anonymous temporary file. After the run, refresh the report or verify the stored evidence with the following commands.
+
+```bash
+uv run --no-sync franka-demo --root runs/study --report
+uv run --no-sync python examples/analyze_study.py --root runs/study
+uv run --no-sync python examples/verify_study.py --root runs/study
+uv run --no-sync python examples/replay_contacts.py --root runs/study
+```
+
+[Failure analysis](examples/analyze_study.py) writes `findings.md` and `observations.json`. It distinguishes never reaching from moving back out of tolerance, missing contact from a transient grip, and lift failures from release or settling errors. [Verification](examples/verify_study.py) recomputes scores and checks CEM logs, reference image hashes, video hashes and the first four paired actions. Its `verification.json` explicitly lists unscored trials and pending exports. The [archived manifest](reports/study/manifest.json) records the settings and image hashes for the reported machine.
+
+[Contact replay](examples/replay_contacts.py) executes logged actions in a separate MuJoCo process. It checks every recorded pose, contact flag and finger opening and writes supplementary 500 Hz measurements into `replay-500hz/`. The registered score uses the original 20 Hz trace.
+
+### Reproduction choices
+
+- The [paper, §4 and Appendix B](https://arxiv.org/html/2506.09985v1#A2.SS2) uses one goal for grasp and one for carry. Placement receives grasp, transport and release goals for 4, 10 and 4 decisions. Eight independent grasp decisions and the scoring rules below are local choices.
+- The [published CEM code](https://github.com/facebookresearch/vjepa2/blob/main/notebooks/utils/mpc_utils.py#L94) clips each translation coordinate separately. We use 0.075 m from the [official example](https://github.com/facebookresearch/vjepa2/blob/main/notebooks/energy_landscape_example.ipynb). The largest diagonal step is about 0.130 m. A literal L1 ball of radius 0.075 m as named in the paper would give a different constraint. The reference utility's default of 0.05 m is included in the search comparison.
+- One fixed camera viewpoint is used across the entire run. No intrinsics or extrinsics enter the model. The camera test selects the smallest mean 3D error on three separate reaches using the quick budget. The registered trials use different goal displacements, layouts or seeds.
+- The Menagerie Robotiq 2F-85, mesh lighting, downward wrist, Cartesian motion via IK, simulated objects, workspace and time step differ from the physical laboratories. No fine-tuning, axis masking, scripted finger action or online use of contact information is involved. Human-specified images and schedules remain part of the task.
+- All actions are relative to the measured pose and gripper joint fraction. An unchanged actuator setpoint and a zero measured-state delta can behave differently under load. The mechanics test checks both from identical held snapshots.
+
+### Diagnostic measurements
+
+The following measurements use the released weights on the local RTX 2070. They are separate from physical task successes. See the [camera records](reports/study/camera.json), [mechanics](reports/study/mechanics.json), [representation and prediction audit](reports/study/interaction.json) and [search replay](reports/study/search.json).
+
+| Probe | Observation | Scope |
+|---|---|---|
+| Camera selection | Mean error 65.06, 64.07 and 60.55 mm at −30°, −45° and −65° | None of the nine quick-budget calibration reaches finished within 20 mm. The selected view is −65°. |
+| Zero measured delta | Robotiq retained all three objects for 6.5 s. Panda lost bilateral contact in all three. | Scripted physical checks only. |
+| Matched loaded and empty lifts | Mean encoded patch L1 of 0.275 across nine pairs | TCP positions differ by at most 0.131 mm and apertures by less than 0.001 mm. A feature difference alone cannot establish contact understanding. |
+| Matched binary decisions | 54/54 on each translation axis, 56/90 on finger commands, 27/36 on lifts and 44/54 on transport | Two possible commands scored against each of the two rendered outcomes. These paired tests share states. |
+| Candidate rankings | Mean Spearman correlation 0.658 and 13/45 exact top-choice agreements | 342 physical one-step replays, five starts in each of nine scenes. Both rankings use the same encoder. |
+
+| One cube grasp decision | Mean action predicted L1 | Rendered L1 | Planning |
+|---|---:|---:|---:|
+| 64 × 3, 50 mm | 0.48525 | 0.50236 | 2.44 s |
+| 64 × 3, 75 mm | 0.48412 | 0.49412 | 2.28 s |
+| 256 × 5, 75 mm | 0.48323 | 0.49656 | 15.34 s |
+| 800 × 10, 75 mm | 0.48302 | 0.49637 | 100.69 s |
+
+The largest search lowered predicted cost without improving the rendered cost relative to the 75 mm quick search in this one state. This is evidence of a local ranking mismatch. It does not isolate a training deficiency in either network.
+
+
+## Experimental protocol
+
+The [offline recorder](examples/record_goals.py) makes goal images in a separate simulation using known positions. The planner receives only the RGB images of those goals. Only the independent carry task loads an integration snapshot to initialize a held object. Every complete placement starts with the gripper open and the object resting on the table.
+
+Use the same MuJoCo version, Panda assets and software renderer for pixel comparisons. The schedules are fixed in advance. No contacts or geometry determine when to change goals, move the fingers, stop or retry.
+
+| Task | RGB schedule in decisions | Success rule |
+|---|---|---|
+| `reach` | 4 with one target image | Final 3D tool center point (TCP) within 20 mm. |
+| `grasp` | One grasp image for 8 steps | Start on table. Require contact on both sides for the final 0.5 s, with at most 5 mm of relative TCP-to-object drift. Report step 4 separately. This is a local contact criterion and does not demonstrate a lift. |
+| `carry` | Carry 10 | Start held, finish held with at least 50 mm table clearance and at most 20 mm XY error. |
+| `pick-place` | Grasp 4, carry 10, place 4 | Lift by at least 50 mm in bilateral grip, release, retract by at least 60 mm above the block, settle on the table and finish within 20 mm XY. |
+
+Each decision permits ±75 mm along each axis, plus a continuous closedness change in [−0.75, 0.75]. Feasible deltas respect the [fixed workspace and finger limits](src/franka_demo/robot.py). A zero delta targets the current measured state, including finger spacing. The CEM mean uses a 0.25 finger deadband. The controller executes the refined mean for 0.65 seconds of simulation. After the last decision it holds the last target for 0.65 seconds for scoring. Bilateral grip requires simultaneous physical contacts at both fingers. Wide objects can be held at less than half closure. The final 0.5 seconds of a placement must remain released, on the table and within the [speed limits](src/franka_demo/evaluate.py).
+
+Every registered trial uses 800 candidates per round, 10 rounds, 10 elites and a one-step horizon. The GPU scores candidates in batches of eight. These counts match the [reported search budget](https://arxiv.org/pdf/2506.09985v1#page=37). The smaller budgets in the diagnostic table are for camera selection and search comparisons only.
+
+`plan_seconds` covers the current image encoding, search, scoring the mean and readback. `cycle_seconds` covers observation through motion, including logging the input image and rendering any video frames. Goal encoding is done once per goal before its first cycle. `wall_seconds` spans the first and last observer samples, including goal encoding, excluding model loading, scene initialization and offline movie export.
 
 ## Source guide
 
@@ -182,11 +305,11 @@ uv run --no-sync python -m pytest -q
 | AC post-training | [ActionConditionedTraining](src/vjepa2/training/action_conditioned.py) · [ActionConditionedPredictor](src/vjepa2/models/action_conditioned_predictor.py) | The frozen video encoder processes each frame independently. A 24-layer, 1,024-dimensional predictor reads the action, end-effector state, and image patch features at each step. Attention is limited to the current and preceding steps. Training adds the one-step teacher-forcing loss and a two-step autoregressive loss. |
 | Training and checkpoints | [Training CLI](src/vjepa2/training/cli.py) · [Optimization and resume](src/vjepa2/training/engine.py) · [Weight export](src/vjepa2/checkpoints.py) | The optimizer updates only trainable parameters. Each epoch ends with validation and a checkpoint. Pretraining exports the EMA encoder. AC training exports weights that the planner can load directly. |
 | Goal-image planning | [VJEPA2AC](src/vjepa2/world_model.py) · [Cross-entropy method and goal energy](src/vjepa2/planning.py) | Encode the current and goal images separately, predict the final patch features for each candidate action sequence, and rank candidates by mean patchwise L1 distance to the goal. Execute the first action and observe the scene again. |
-| MuJoCo pick and place | [Task stages](src/franka_demo/run.py) · [Visual planner](src/franka_demo/controller.py) · [Physics](src/franka_demo/physics.py) · [Evaluation](src/franka_demo/evaluate.py) | The model chooses Z displacements during lifting and Y displacements during transport. Geometry and gripper controllers handle the approach, gripper closure, remaining XY alignment, placement, and retraction. |
+| Franka visual MPC | [Goals](src/franka_demo/goals.py) · [Trial loop](src/franka_demo/run.py) · [Actions](src/franka_demo/robot.py) · [Physics](src/franka_demo/physics.py) · [Evaluation](src/franka_demo/evaluate.py) | The simulator supplies RGB and hand state to the policy. A separate observer records the physical trace for scoring. |
 
 ## Train both stages
 
-The [ViT-g/16 configuration](configs/vitg16.toml) uses 16-frame clips for pretraining and 8 observations for AC. Each epoch covers the windows in the training manifest. The Meta recipe also mixes sources, fixes updates per epoch and schedules multiple resolutions. The included simulation data is useful for exercising the training code. The published pick-and-place results use Meta's released weights.
+The [ViT-g/16 configuration](configs/vitg16.toml) uses 16-frame clips for pretraining and 8 observations for AC. Each epoch covers the windows in the training manifest. The Meta recipe also mixes sources, fixes updates per epoch and schedules multiple resolutions. The optional offline collector generates simulation data for testing the training code. All visual control evaluations use Meta's released weights.
 
 ### Check the training pipeline on CPU
 
@@ -208,7 +331,7 @@ Check for `"optimizer_steps": 1` in each stage and a validation loss. The second
 
 ### Prepare training data
 
-To generate a larger example with the same Panda scene and separate train/validation manifests, run the collector from the repository root.
+To generate a larger example with the Franka arm, Robotiq hand and randomized objects and separate train/validation manifests, run the collector from the repository root.
 
 ```bash
 uv run --no-sync python examples/prepare_franka_data.py --out runs/data --episodes 12
@@ -251,21 +374,14 @@ uv run --no-sync vjepa2-train ac --resume --config configs/vitg16.toml \
   --train runs/data/train.jsonl --val runs/data/val.jsonl --output runs/ac
 ```
 
-At completion, `metrics.json` contains training and validation losses per epoch. AC metrics separate teacher forcing from autoregressive rollout. The exported `vjepa2_ac.safetensors` bundles the frozen encoder, trained predictor and architecture metadata. To evaluate that export with the same trial suite, run the following command.
+At completion, `metrics.json` contains training and validation losses per epoch. AC metrics separate teacher forcing from autoregressive rollout. The exported `vjepa2_ac.safetensors` bundles the frozen encoder, trained predictor and architecture metadata.
+
+To evaluate a trained export separately, create a new study directory using the same camera and point `VJEPA2_WEIGHTS` at the file for that single run.
 
 ```bash
-uv run --no-sync franka-demo --weights runs/ac/vjepa2_ac.safetensors \
-  --suite --out runs/trained-franka --video
+mkdir -p runs/trained-franka/camera
+cp reports/study/camera.json runs/trained-franka/camera/selection.json
+uv run --no-sync python examples/record_goals.py --study runs/trained-franka
+VJEPA2_WEIGHTS="$PWD/runs/ac/vjepa2_ac.safetensors" uv run --no-sync franka-demo \
+  --root runs/trained-franka --trial 01-box-pick-place
 ```
-
-## Acceptance results
-
-The locked uv environment completed all three fixed trials on an RTX 2070 with MuJoCo 4.1.0 and the released AC weights. Each trial ran once. The figures below describe these three starting conditions. They do not measure success on arbitrary positions. See `simulation.uv_locked_cli` in the [acceptance report](reports/acceptance.json) for the recorded checks and trace hashes. Older runs used different environments and are listed separately.
-
-| Trial | Seed | Result | Final XY error after settling |
-|---|---:|---|---:|
-| A | 74101 | Pass | 0.475 mm |
-| B | 74102 | Pass | 0.170 mm |
-| C | 74103 | Pass | 0.876 mm |
-
-The full-size training CLI ran both stages in sequence on CPU. Video pretraining used 16 frames and AC post-training used 8. Each stage performed one FP32 AdamW update and ran validation on a separate trajectory. AC training loaded the EMA encoder exported by the first stage. After reloading all 784 tensors from the final export, the model predicted the effect of an action. This training check covered parameter updates, transfer between stages, and inference from the export. The pick-and-place results above used the official released weights. Distributed checkpoint recovery was tested separately with two CPU processes using Gloo.

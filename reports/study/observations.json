@@ -1,0 +1,34 @@
+[
+  {
+    "name": "01-box-reach",
+    "task": "reach",
+    "object": "box",
+    "success": true,
+    "final_error_mm": 14.587472989834822,
+    "observation": "Passed all checks",
+    "failed_checks": [],
+    "first_bilateral_s": null,
+    "held_end_step4": false,
+    "step4_tcp_z_mm": 177.5572148856363,
+    "step4_xy_to_object_mm": 69.16008864046476,
+    "final_xy_to_object_mm": 69.1836296027222,
+    "min_tcp_height_mm": 172.05373599872405,
+    "mean_plan_s": 100.83253586877254
+  },
+  {
+    "name": "01-box-grasp",
+    "task": "grasp",
+    "object": "box",
+    "success": true,
+    "final_error_mm": 9.288896244969276,
+    "observation": "Passed all checks",
+    "failed_checks": [],
+    "first_bilateral_s": 2.2499999999999463,
+    "held_end_step4": true,
+    "step4_tcp_z_mm": 38.96883031443024,
+    "step4_xy_to_object_mm": 11.154813362824976,
+    "final_xy_to_object_mm": 11.853729539418444,
+    "min_tcp_height_mm": 32.53774554600541,
+    "mean_plan_s": 99.81499348499347
+  }
+]

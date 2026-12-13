@@ -7,8 +7,6 @@ affiliates, MIT license, https://github.com/facebookresearch/vjepa2).
 
 import logging
 
-import numpy as np
-from scipy.spatial.transform import Rotation
 import torch
 
 
@@ -21,23 +19,21 @@ def cross_entropy_method(
     context_frame, context_pose, goal_frame, world_model, rollout=1,
     cem_steps=100, momentum_mean=0.25, momentum_std=0.95,
     momentum_mean_gripper=0.15, momentum_std_gripper=0.15,
-    samples=100, topk=10, verbose=False, maxnorm=0.05, axis=None,
-    objective=goal_energy, close_gripper=None,
+    samples=100, topk=10, verbose=False, maxnorm=0.05,
+    objective=goal_energy, bounds=None,
 ):
     """Plan a [1, rollout, 7] sequence using terminal visual energy.
 
     The world model takes frame, action and pose histories in that order.
     Each call returns one new frame and one new pose per candidate, both
-    with a singleton time dimension. Fixed axes index the sampled controls
+    with a singleton time dimension. Each draw uses the four controls
     [dx, dy, dz, delta_closedness]. The three rotation controls stay zero.
+    Optional bounds constrain the four sampled deltas before prediction.
     """
-    fixed = {} if axis is None else axis
     device = context_frame.device
     mean = torch.zeros((rollout, 4), device=device)
     std = torch.ones_like(mean)
     std[:, :3] *= maxnorm
-    for index, value in fixed.items():
-        mean[:, index] = value
 
     def momentum_weights(position, gripper):
         # Form both coefficients before converting to the sampling dtype.
@@ -56,17 +52,13 @@ def cross_entropy_method(
         frames, poses = initial_frames, initial_poses
         path = []
         for step in range(rollout):
-            # One draw of four scalars per candidate also advances the RNG for
-            # fixed axes. Keeping this order makes seeded experiments repeatable.
             draw = torch.randn(samples, 4, device=device) * std[step] + mean[step]
             draw[:, :3].clamp_(-maxnorm, maxnorm)
             draw[:, 3].clamp_(-0.75, 0.75)
-            for index, value in fixed.items():
-                draw[:, index] = value
+            if bounds is not None:
+                draw.clamp_(*bounds)
             command = draw.new_zeros((samples, 7))
             command[:, controls] = draw
-            if close_gripper is not None and step >= close_gripper:
-                command[:, 6] = 1
             path.append(command)
             actions = torch.stack(path, dim=1)
             forecast, next_pose = world_model(frames, actions, poses)
@@ -85,27 +77,3 @@ def cross_entropy_method(
     plan[0, :, :3] = mean[:, :3]
     plan[0, :, 6] = mean[:, 3].masked_fill(mean[:, 3].abs() < 0.25, 0)
     return plan
-
-
-def apply_action_to_pose(pose, action):
-    """Integrate world-frame XYZ and extrinsic xyz Euler deltas on [B,1,7] poses."""
-    start = pose[:, 0].detach().cpu().numpy()
-    delta = action[:, 0].detach().cpu().numpy()
-    rotation = Rotation.from_euler("xyz", start[:, 3:6]).as_matrix()
-    increment = Rotation.from_euler("xyz", delta[:, 3:6]).as_matrix()
-    angles = Rotation.from_matrix(increment @ rotation).as_euler("xyz")
-    result = np.column_stack((
-        start[:, :3] + delta[:, :3],
-        angles,
-        np.clip(start[:, 6] + delta[:, 6], 0, 1),
-    ))
-    return torch.as_tensor(result, dtype=pose.dtype, device=pose.device)[:, None]
-
-
-def relative_pose_action(start, end):
-    """Return a seven-element CPU tensor encoding the world-frame pose change."""
-    start = torch.as_tensor(start).detach().cpu().numpy()
-    end = torch.as_tensor(end).detach().cpu().numpy()
-    rotations = Rotation.from_euler("xyz", [start[3:6], end[3:6]]).as_matrix()
-    angles = Rotation.from_matrix(rotations[1] @ rotations[0].T).as_euler("xyz")
-    return torch.from_numpy(np.r_[end[:3] - start[:3], angles, end[6] - start[6]])

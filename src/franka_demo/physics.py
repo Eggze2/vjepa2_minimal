@@ -1,4 +1,4 @@
-"""Dynamic MuJoCo Panda and a free red cube. Coordinates are base-frame metres."""
+"""Dynamic MuJoCo Franka, interchangeable gripper and free tabletop object. Coordinates are base-frame metres."""
 
 import os
 from pathlib import Path
@@ -10,15 +10,16 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
+from .hand import Hand, attach_hand
+from .objects import create_object, vertical_bounds
+
+
 PANDA_XML = Path(
     os.environ.get(
         "PANDA_XML",
         Path.home() / ".cache/mujoco_menagerie/franka_emika_panda/panda.xml",
     )
 )
-CUBE_SIDE = 0.04
-GRASP_Z = 0.024
-LIFT_Z = 0.16
 START_XYZ = np.array([0.49, 0.0, 0.20])
 FIXED_R = Rotation.from_euler("xyz", [-np.pi, 0.0, 0.0])
 CAPTURE_HZ = 20
@@ -28,7 +29,7 @@ def vector(x):
     return " ".join(map(str, x))
 
 
-def scene_model(source, target, panda_xml):
+def scene_model(source, target, panda_xml, gripper, kind):
     root = ET.parse(panda_xml).getroot()
     root.find("compiler").set("meshdir", str((panda_xml.parent / "assets").resolve()))
     opt = root.find("option")
@@ -80,10 +81,7 @@ def scene_model(source, target, panda_xml):
         diffuse=".42 .42 .40",
         specular=".04 .04 .04",
     )
-    hand = world.find('.//body[@name="hand"]')
-    ET.SubElement(
-        hand, "site", name="tcp", pos="0 0 .1034", size=".001", rgba="0 0 0 0"
-    )
+    attach_hand(root, gripper)
     ET.SubElement(
         world,
         "geom",
@@ -114,22 +112,7 @@ def scene_model(source, target, panda_xml):
             contype="0",
             conaffinity="0",
         )
-    obj = ET.SubElement(
-        world, "body", name="cube", pos=vector([*source, CUBE_SIDE / 2 + 0.0001])
-    )
-    ET.SubElement(obj, "freejoint", name="cube_free")
-    ET.SubElement(
-        obj,
-        "geom",
-        name="red_cube",
-        type="box",
-        size=vector([CUBE_SIDE / 2] * 3),
-        mass=".055",
-        rgba=".83 .055 .035 1",
-        friction="1.4 .005 .0001",
-        condim="4",
-        solref=".012 1",
-    )
+    create_object(world, kind, source)
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
@@ -140,25 +123,24 @@ class Scene:
         target_xy=(0.49, 0.09),
         *,
         render_size=256,
-        camera_azimuth=151.0,
+        camera_azimuth=-65.0,
         panda_xml=PANDA_XML,
+        gripper="robotiq",
+        kind="cube",
+        start_xyz=START_XYZ,
     ):
         self.source_xy = np.array(source_xy, dtype=float)
         self.target_xy = np.array(target_xy, dtype=float)
-        self.model = scene_model(self.source_xy, self.target_xy, Path(panda_xml))
+        self.kind = kind
+        self.model = scene_model(self.source_xy, self.target_xy, Path(panda_xml), gripper, kind)
+        self.hand = Hand(self.model, gripper)
         self.data = mj.MjData(self.model)
         self._reference = mj.MjData(
             self.model
         )  # inverse-kinematics scratch, never the active cube
-        self._fixture = mj.MjData(self.model)  # static goal photographs only
         self._site = self.model.site("tcp").id
         self._cube_body = self.model.body("cube").id
-        self._cube_geom = self.model.geom("red_cube").id
-        self._cube_q = self.model.jnt_qposadr[self.model.joint("cube_free").id]
-        self._fingers = (
-            self.model.body("left_finger").id,
-            self.model.body("right_finger").id,
-        )
+        self._fingers = self.hand.fingers
         self._render_size = render_size
         self._renderers = {}
         # The policy camera always matches its goal photographs. A fixed side view
@@ -176,13 +158,19 @@ class Scene:
         self._opt = mj.MjvOption()
         self._opt.geomgroup[3] = 0
         self.data.qpos[:7] = [0, -0.2, 0, -1.9, 0, 1.9, 0.7854]
-        self.data.qpos[7:9] = 0.04
-        self.data.qpos[:7] = self._ik(START_XYZ, self.data.qpos[:7])
+        self.hand.reset(self.data)
+        self.data.qpos[:7] = self._ik(start_xyz, self.data.qpos[:7])
         self.data.ctrl[:7] = self.data.qpos[:7].copy()
-        self.data.ctrl[7] = 255
-        self._command_xyz = START_XYZ.copy()
+        self._command_xyz = np.array(start_xyz)
         mj.mj_forward(self.model, self.data)
         self.hold(False, 0.25)
+        self._t0 = self.data.time
+
+    def restore(self, snapshot):
+        """Restore a MuJoCo integration snapshot and restart the trial clock."""
+        mj.mj_setState(self.model, self.data, snapshot, mj.mjtState.mjSTATE_INTEGRATION)
+        mj.mj_forward(self.model, self.data)
+        self._command_xyz = self.tcp
         self._t0 = self.data.time
 
     @property
@@ -198,23 +186,23 @@ class Scene:
         return self.data.xpos[self._cube_body].copy()
 
     @property
+    def object_bounds(self):
+        return vertical_bounds(self.model, self.data, self._cube_body)
+
+    @property
     def cube_bottom(self):
-        """Minimum world z of the eight oriented cube corners, in metres."""
-        rotation = self.data.geom_xmat[self._cube_geom].reshape(3, 3)
-        half_extent = np.abs(rotation[2]) @ self.model.geom_size[self._cube_geom]
-        return float(self.data.geom_xpos[self._cube_geom, 2] - half_extent)
+        return self.object_bounds[0]
 
     @property
     def gripper_width(self):
-        """Physical finger-joint opening, in metres (0 to .080 nominal)."""
-        return float(self.data.qpos[7:9].sum())
+        return self.hand.width(self.data)
 
     @property
     def table_contact(self):
         table = self.model.geom("table").id
         return any(
-            contact.dist <= 0
-            and {contact.geom1, contact.geom2} == {table, self._cube_geom}
+            contact.dist <= 0 and table in contact.geom
+            and self._cube_body in self.model.geom_bodyid[contact.geom]
             for contact in self.data.contact
         )
 
@@ -243,7 +231,7 @@ class Scene:
                 (contact.geom1, contact.geom2),
                 (contact.geom2, contact.geom1),
             ]:
-                if cube == self._cube_geom:
+                if self.model.geom_bodyid[cube] == self._cube_body:
                     touched.add(int(self.model.geom_bodyid[other]))
         return tuple(i in touched for i in self._fingers)
 
@@ -253,7 +241,7 @@ class Scene:
         ).as_euler("xyz")
         rot += 2 * np.pi * np.rint((np.array([-np.pi, 0.0, 0.0]) - rot) / (2 * np.pi))
         return np.r_[
-            self.tcp, rot, np.clip(1.0 - self.data.qpos[7:9].sum() / 0.08, 0.0, 1.0)
+            self.tcp, rot, self.hand.closedness(self.data)
         ].astype(np.float32)
 
     def _ik(self, target, initial_q):
@@ -279,7 +267,11 @@ class Scene:
             ref.qpos[:7] = np.clip(ref.qpos[:7], m.jnt_range[:7, 0], m.jnt_range[:7, 1])
         raise ValueError(f"Cannot reach Cartesian reference {target}")
 
-    def move(self, xyz, closed, duration, callback=None):
+    def step(self):
+        """Advance one integration tick. Offline replay observes this boundary."""
+        mj.mj_step(self.model, self.data)
+
+    def move(self, xyz, closedness, duration, callback=None):
         """Follow a minimum-jerk Cartesian reference via joint position actuators and mj_step."""
         dest = np.array(xyz, dtype=float)
         initial = self.tcp
@@ -288,7 +280,7 @@ class Scene:
         update = 5
         capture = round(1.0 / (CAPTURE_HZ * dt))
         qref = self.data.ctrl[:7].copy()
-        self.data.ctrl[7] = 0.0 if closed else 255.0
+        self.hand.command(self.data, closedness)
         for n in range(1, ticks + 1):
             if n == 1 or (n - 1) % update == 0:
                 u = min(1.0, n / max(1, ticks * 0.73))
@@ -297,7 +289,7 @@ class Scene:
                 self.data.ctrl[:7] = qref
             # Standard robot gravity/Coriolis compensation only on the seven driven arm joints.
             self.data.qfrc_applied[:7] = self.data.qfrc_bias[:7]
-            mj.mj_step(self.model, self.data)
+            self.step()
             if callback is not None and n % capture == 0:
                 mj.mj_forward(self.model, self.data)
                 callback(self)
@@ -305,8 +297,8 @@ class Scene:
         self._command_xyz = dest
         return self.tcp
 
-    def hold(self, closed, duration, callback=None):
-        return self.move(self._command_xyz, closed, duration, callback)
+    def hold(self, closedness, duration, callback=None):
+        return self.move(self._command_xyz, closedness, duration, callback)
 
     def _image(self, data, size, camera):
         if size not in self._renderers:
@@ -320,16 +312,6 @@ class Scene:
 
     def view(self, size=512):
         return self._image(self.data, size, self._video_camera)
-
-    def goal_rgb(self, tcp_xyz, closed, cube_xyz):
-        """Render a target in an independent MjData, leaving the measured episode untouched."""
-        ref = self._fixture
-        ref.qpos[:7] = self._ik(np.asarray(tcp_xyz), self.data.qpos[:7])
-        ref.qpos[7:9] = 0.01992 if closed else 0.04
-        ref.qpos[self._cube_q : self._cube_q + 3] = cube_xyz
-        ref.qpos[self._cube_q + 3 : self._cube_q + 7] = [1, 0, 0, 0]
-        mj.mj_forward(self.model, ref)
-        return self._image(ref, self._render_size, self._camera)
 
     def close(self):
         for renderer in self._renderers.values():

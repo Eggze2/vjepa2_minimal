@@ -1,0 +1,3 @@
+name,registered_success,checked_20hz_samples,max_replay_error_mm,first_bilateral_s,final_window_samples,two_contacts,both_loaded,table_loaded,relative_drift_mm,contact_and_drift_500hz_for_grasp
+01-box-reach,True,66,0.0,,251,0,0,251,0.11034078448126401,
+01-box-grasp,True,118,0.0,2.224,251,251,251,251,0.7017403447698909,True

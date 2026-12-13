@@ -1,0 +1,23 @@
+{
+  "name": "01-box-reach",
+  "replayed_actions": 4,
+  "physics_hz": 500,
+  "includes_settling": true,
+  "samples": 1626,
+  "matched_20hz_samples": 66,
+  "max_position_or_aperture_error_mm": 0.0,
+  "first_bilateral_s": null,
+  "no_table_contact_samples": 0,
+  "last_half_second": {
+    "samples": 251,
+    "bilateral_samples": 0,
+    "both_normal_forces_positive_samples": 0,
+    "supported_samples": 251,
+    "max_relative_drift_mm": 0.11034078448126401,
+    "mean_normal_load_N": {
+      "left": 0.0,
+      "right": 0.0,
+      "table": 0.7847999999936881
+    }
+  }
+}

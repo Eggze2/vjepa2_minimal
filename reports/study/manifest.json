@@ -1,0 +1,3935 @@
+{
+  "search": {
+    "samples": 800,
+    "rounds": 10,
+    "elites": 10,
+    "batch": 8,
+    "max_step": 0.075
+  },
+  "planning_horizon": 1,
+  "score": "full patch L1",
+  "items": [
+    {
+      "setup": {
+        "index": 1,
+        "kind": "box",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85201,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "01-box-reach"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "box",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85201,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "01-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "box",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85201,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "01-box-carry"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "box",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85201,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "01-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "cup",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85201,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "01-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "cup",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85201,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "01-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "cup",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85201,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "01-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "cube",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85201,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "01-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "cube",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85201,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "01-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 1,
+        "kind": "cube",
+        "source_xy": [
+          0.49,
+          -0.09
+        ],
+        "target_xy": [
+          0.49,
+          0.09
+        ],
+        "start_xyz": [
+          0.49,
+          0.0,
+          0.2
+        ],
+        "reach_xyz": [
+          0.43,
+          -0.07,
+          0.165
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85201,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "01-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "box",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85202,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "02-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "box",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85202,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "02-box-carry"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "box",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85202,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "02-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "cup",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85202,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "02-cup-reach"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "cup",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85202,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "02-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "cup",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85202,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "02-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "cup",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85202,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "02-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "cube",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85202,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "02-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "cube",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85202,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "02-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 2,
+        "kind": "cube",
+        "source_xy": [
+          0.47,
+          -0.07
+        ],
+        "target_xy": [
+          0.53,
+          0.07
+        ],
+        "start_xyz": [
+          0.48,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.52,
+          0.095,
+          0.155
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85202,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "02-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "box",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85203,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "03-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "box",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85203,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "03-box-carry"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "box",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85203,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "03-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "cup",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85203,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "03-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "cup",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85203,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "03-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "cup",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85203,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "03-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "cube",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85203,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "03-cube-reach"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "cube",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85203,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "03-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "cube",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85203,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "03-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 3,
+        "kind": "cube",
+        "source_xy": [
+          0.51,
+          0.075
+        ],
+        "target_xy": [
+          0.46,
+          -0.085
+        ],
+        "start_xyz": [
+          0.49,
+          -0.02,
+          0.2
+        ],
+        "reach_xyz": [
+          0.46,
+          0.045,
+          0.13
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85203,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "03-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "box",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85204,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "04-box-reach"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "box",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85204,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "04-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "box",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85204,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "04-box-carry"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "box",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85204,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "04-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "cup",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85204,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "04-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "cup",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85204,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "04-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "cup",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85204,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "04-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "cube",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85204,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "04-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "cube",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85204,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "04-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 4,
+        "kind": "cube",
+        "source_xy": [
+          0.45,
+          0.055
+        ],
+        "target_xy": [
+          0.515,
+          -0.075
+        ],
+        "start_xyz": [
+          0.515,
+          -0.03,
+          0.19
+        ],
+        "reach_xyz": [
+          0.455,
+          -0.085,
+          0.18
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85204,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "04-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "box",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85205,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "05-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "box",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85205,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "05-box-carry"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "box",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85205,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "05-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "cup",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85205,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "05-cup-reach"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "cup",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85205,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "05-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "cup",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85205,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "05-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "cup",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85205,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "05-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "cube",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85205,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "05-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "cube",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85205,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "05-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 5,
+        "kind": "cube",
+        "source_xy": [
+          0.505,
+          -0.065
+        ],
+        "target_xy": [
+          0.45,
+          0.08
+        ],
+        "start_xyz": [
+          0.465,
+          0.035,
+          0.185
+        ],
+        "reach_xyz": [
+          0.545,
+          0.015,
+          0.14
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85205,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "05-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "box",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85206,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "06-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "box",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85206,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "06-box-carry"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "box",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85206,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "06-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "cup",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85206,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "06-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "cup",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85206,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "06-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "cup",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85206,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "06-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "cube",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85206,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "06-cube-reach"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "cube",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85206,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "06-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "cube",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85206,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "06-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 6,
+        "kind": "cube",
+        "source_xy": [
+          0.48,
+          0.095
+        ],
+        "target_xy": [
+          0.51,
+          -0.06
+        ],
+        "start_xyz": [
+          0.505,
+          0.005,
+          0.21
+        ],
+        "reach_xyz": [
+          0.48,
+          0.08,
+          0.175
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85206,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "06-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "box",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85207,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "07-box-reach"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "box",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85207,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "07-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "box",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85207,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "07-box-carry"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "box",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85207,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "07-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "cup",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85207,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "07-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "cup",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85207,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "07-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "cup",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85207,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "07-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "cube",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85207,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "07-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "cube",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85207,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "07-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 7,
+        "kind": "cube",
+        "source_xy": [
+          0.53,
+          -0.075
+        ],
+        "target_xy": [
+          0.465,
+          0.08
+        ],
+        "start_xyz": [
+          0.51,
+          0.015,
+          0.195
+        ],
+        "reach_xyz": [
+          0.49,
+          -0.055,
+          0.15
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85207,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "07-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "box",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85208,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "08-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "box",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85208,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "08-box-carry"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "box",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85208,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "08-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "cup",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85208,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "08-cup-reach"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "cup",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85208,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "08-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "cup",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85208,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "08-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "cup",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85208,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "08-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "cube",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85208,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "08-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "cube",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85208,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "08-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 8,
+        "kind": "cube",
+        "source_xy": [
+          0.46,
+          0.07
+        ],
+        "target_xy": [
+          0.52,
+          -0.08
+        ],
+        "start_xyz": [
+          0.465,
+          -0.025,
+          0.18
+        ],
+        "reach_xyz": [
+          0.425,
+          0.06,
+          0.17
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85208,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "08-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "box",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85209,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "09-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "box",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85209,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "09-box-carry"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "box",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85209,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "09-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "cup",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85209,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "09-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "cup",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85209,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "09-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "cup",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85209,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "09-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "cube",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85209,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "09-cube-reach"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "cube",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85209,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "09-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "cube",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85209,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "09-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 9,
+        "kind": "cube",
+        "source_xy": [
+          0.485,
+          -0.08
+        ],
+        "target_xy": [
+          0.52,
+          0.065
+        ],
+        "start_xyz": [
+          0.51,
+          0.025,
+          0.19
+        ],
+        "reach_xyz": [
+          0.465,
+          0.08,
+          0.135
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85209,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "09-cube-pick-place"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "box",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "reach",
+      "seed": 85210,
+      "schedule": [
+        [
+          "reach",
+          4
+        ]
+      ],
+      "name": "10-box-reach"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "box",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85210,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "10-box-grasp"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "box",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85210,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "10-box-carry"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "box",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85210,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "10-box-pick-place"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "cup",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85210,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "10-cup-grasp"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "cup",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85210,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "10-cup-carry"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "cup",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85210,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "10-cup-pick-place"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "cube",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "grasp",
+      "seed": 85210,
+      "schedule": [
+        [
+          "grasp",
+          8
+        ]
+      ],
+      "name": "10-cube-grasp"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "cube",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "carry",
+      "seed": 85210,
+      "schedule": [
+        [
+          "carry",
+          10
+        ]
+      ],
+      "name": "10-cube-carry"
+    },
+    {
+      "setup": {
+        "index": 10,
+        "kind": "cube",
+        "source_xy": [
+          0.52,
+          0.06
+        ],
+        "target_xy": [
+          0.475,
+          -0.09
+        ],
+        "start_xyz": [
+          0.48,
+          -0.03,
+          0.2
+        ],
+        "reach_xyz": [
+          0.54,
+          -0.08,
+          0.16
+        ],
+        "camera": -65,
+        "gripper": "robotiq"
+      },
+      "task": "pick-place",
+      "seed": 85210,
+      "schedule": [
+        [
+          "grasp",
+          4
+        ],
+        [
+          "carry",
+          10
+        ],
+        [
+          "place",
+          4
+        ]
+      ],
+      "name": "10-cube-pick-place"
+    }
+  ],
+  "references": {
+    "01-box/carry.png": "dfb1c70f66ceafa96f261ca9f3d6bcde2948dfc7c694d0323402e9473853c2b4",
+    "01-box/grasp.png": "1d3df64b2b58087ccbcf527e1e8c093073c3deec1b4194bf9e250be988616188",
+    "01-box/held.npy": "a69a0563a3d8c6436739640ef1708dfc2206a5423e3abda677a4a99ff690f35f",
+    "01-box/lift.png": "e2c485089899a9e2737c8f795ed487136fc175eb912eab27f4a9d7162406b159",
+    "01-box/place.png": "b3b4a62599d9ec2ad6546d5b277f5ea1519dd477da734a99d6c99b354bd152eb",
+    "01-box/reach.png": "782908363fae4c46f07e02dfcd41a0ee37c0824bd6785fd229df31836e51bad4",
+    "01-cube/carry.png": "8634034e474e52c89f6e3d7a72e5c34ddf85b28c15233edf8a693db4e9b042bc",
+    "01-cube/grasp.png": "86b96cb6b995a8a1a9b62a6a356553d9b8a181b7b68c89104c37fe276b66517a",
+    "01-cube/held.npy": "b127dfdea900c02011973bcb43e61c69bfad4f10fef5b452c3ade0df6f0e0a40",
+    "01-cube/lift.png": "0e57c8e612e1018a2c407d7dd783e9da4d43f3325b0142ab16b514b0fc4d05e4",
+    "01-cube/place.png": "e084e3d187c0015e652ad4edfb49697c39be2127c74a4312e5a1c6038acc8ff0",
+    "01-cube/reach.png": "3402cbd9881fef75ea74b900dac22352026c8aa0366e0d482bac9891af382a41",
+    "01-cup/carry.png": "95257bac814e638654c740f7862983f2d96afdf49758f932e8ce4e76b9fa7cd7",
+    "01-cup/grasp.png": "1a55a98bd719fa8075c9a431a1dee601ac68d44b4f8ec5ea2064156af4d9f8a1",
+    "01-cup/held.npy": "5f84d09dc707707c88e53d8b84a2a21df81187e03b8d4ae4ce3398805a0daab0",
+    "01-cup/lift.png": "5056cc1d932a16b1f24f24834e464f03b5119c88d9b92311c72d208e3f6afda2",
+    "01-cup/place.png": "298b8d5958dc49e3fea76d91274a673db16667c77fffec485d5442579f9dc45b",
+    "01-cup/reach.png": "4b5322badc4d122613858ded7e55ebdc5176045bf6a8c69d9aec36a3254c19bf",
+    "02-box/carry.png": "a7f4c278bb6511ae4bf2d48f2dbc8436d667e9977df99ca096844fbf76abeee8",
+    "02-box/grasp.png": "e412aa7f08acb542d4610abfe005cf7d964f426663d1930ba58f2131b905a05b",
+    "02-box/held.npy": "0d764197ed7aed692b366560e78da0dba0aa42dab47b55756ad95ea47716e01e",
+    "02-box/lift.png": "1445538e9234e6fc8b6d547b332f64b9ef5be274703294225923e86e4ee7d37a",
+    "02-box/place.png": "cbed804566df279bc19731a07200b64525062ff680f7f9eeacf41e74ee5b176d",
+    "02-box/reach.png": "4e892b3a8041506c99eb37d8468c8da930fce91a4f97ba7958e933021663fffd",
+    "02-cube/carry.png": "f60da4bc4148c2a579dda4b25554d54356c8ceafdb4ca97e1aac633e4c2b5f0b",
+    "02-cube/grasp.png": "6460f7a30a3face3b5889c6883ef118835d66031a606df1632e15987d5758997",
+    "02-cube/held.npy": "f4bcafa1e8ff2097c6f539b013724564b68394faee997610b10492878b9a7235",
+    "02-cube/lift.png": "b1b1129438145d54b9f60582e8b983de22432be4b44538d22077d522f2e2dc6e",
+    "02-cube/place.png": "9f2a4d1ccabc7f25c25c22d7c9438fce0e9f0bb8b42a3528a5d1824444d5f7ed",
+    "02-cube/reach.png": "7d10d2931952cd365b444ba7670ed973215b65fad3f7ada48cece6ee7e5775ca",
+    "02-cup/carry.png": "f796e9d0fc7541ef78de9aab5458a7b363430133de3c9596b77dcc0b2e88168a",
+    "02-cup/grasp.png": "f7f4d44154e003669a1616fcdab3230307686c3c2e4573cd0951dc2688db0453",
+    "02-cup/held.npy": "c289f65133c2980f2e91b07584f10040fdfb15e03629b8198d4101e41bbecc61",
+    "02-cup/lift.png": "01a210cef635f058a8de7bb79433ca85aef937ee84bd01eb28ada5c2ce5f9e6a",
+    "02-cup/place.png": "f158e5512301ce18327c02c1dfe43c3378457e669628402c7973947c6c002635",
+    "02-cup/reach.png": "aba3754ea3aa1fdde15ffbde58e7ef2ccf2aabcd95b6240549bb8285a1162ad7",
+    "03-box/carry.png": "8d700e262527aee2240f4f050aa9ec4ca54f6aa2dd3e1918bffa3c21f08f4e50",
+    "03-box/grasp.png": "9e2b586e85907cf13e6496c94bd4a3a6a3825e70d777612859196acfa3de9725",
+    "03-box/held.npy": "f281edec4699437c7dc69b6f463803d25a41e8af4079b8a4286d213f3060547d",
+    "03-box/lift.png": "031adb43f4b8f7a64dcaa95c9c22e0b894c47703cd4d0eedb03e4e1eef82aa71",
+    "03-box/place.png": "077d65cecd2ebea1cef908a16003c2d0e282b792cb99d3d621ec341dfa5a398c",
+    "03-box/reach.png": "09b526235770b7370976461de255e66ee36bc2021ad1de6bc1a967fc411b6154",
+    "03-cube/carry.png": "6ac14a1ab5ab1a22662e1c87d3362e2570071bf9586d0b786ee2e4c30674be15",
+    "03-cube/grasp.png": "186e908c6c3b909db845b94f7c916868accb61cae65aeacf8aca2a3d4faa64b3",
+    "03-cube/held.npy": "9942b4a7779225469b7ffd457109046f40571886930836a25204e3142cf3f254",
+    "03-cube/lift.png": "bf869ac4dfbbb59cd3b825f6444d682bb34806a216b42ff70c31cdc397c63b5d",
+    "03-cube/place.png": "08f80b8a4d8e4b3ddc43d31d945e3a19d18f79e6c3bce0dd2d27cf4938d248e1",
+    "03-cube/reach.png": "9a49412c41b391090725052a4505f72b5ac063abfaf4a62426bf9252bd5b12ac",
+    "03-cup/carry.png": "32c855b9365f19482b561589bcf551894b15ee95ffd748a0c56cf8d2a0fede24",
+    "03-cup/grasp.png": "d545e3f9b81b69bdea1c2ec5886142093e40b4f5b3e7e52597b9aa6adad0a4a6",
+    "03-cup/held.npy": "207ce15f4d67090282dcdb9a2393e7ab99683843c43f21e0a0ab4e3b310e1781",
+    "03-cup/lift.png": "309b2f912fb7f6813d7f8834856a29846a4bf18aa6ca8da09ba7dfe1cf79d0f2",
+    "03-cup/place.png": "5b5ebd0e799c9c5ce59652869997aa694229af9702744a07026e68ff0f611b22",
+    "03-cup/reach.png": "b521228478a7fee6a7162057f93a538e8727b5bcf22c352923fd127ab9c2205a",
+    "04-box/carry.png": "0f383e7496ba6a727e91cfa3f5437448f6d5c2b79cfaf6de9e6b6d64cf1bf7d1",
+    "04-box/grasp.png": "941da0c845b22348e340047c0a3f3ffb3bc6743b2a0631900f35f8b6cf484362",
+    "04-box/held.npy": "68895afd10cf26ace008a15b3fd1779fbe47515effd38132bbd47bb0a603df62",
+    "04-box/lift.png": "ccd370230085c236c5aabef5abd1a8f603550fad06b46e3177c050bf8a9524ea",
+    "04-box/place.png": "92c46494a4644833a27c44efa9b50cc1c9eec4508bf3f99300921be124dc660f",
+    "04-box/reach.png": "317c6eca798343bcc31440010309223e9c370c08e2d0b770ed673019a049b163",
+    "04-cube/carry.png": "1f03266314af6b5c962e713a3cd8ce65fca85c146b8a6c5e8ed7ad9b753d9977",
+    "04-cube/grasp.png": "d07bf2d60700329fd0c3013939c901d23da3f54b8430e81cec7c755e081857c2",
+    "04-cube/held.npy": "a9760bf15a4ba24c67e924d4cc3f84bd24a024e261f744f729d91504197c91f8",
+    "04-cube/lift.png": "0d516bf27b76b8dae8f9fa60472420e6bae92354bf74c2c9196bbb31fd848cdb",
+    "04-cube/place.png": "e2bc19405449185d371318afe99b1c579efbb0192849baad6593a3af564d9dc7",
+    "04-cube/reach.png": "09215341ba40169cf62fc6d3ea12c08c3ae67047a62db6632c48fa344865a49c",
+    "04-cup/carry.png": "dbaa790bbea498662b7fd1351dfca8e0fa36da1082809c373f3de39b43050118",
+    "04-cup/grasp.png": "888e16a62ad12732391b0e269ebd2ec8a2797a2d182c790dc47929692996d119",
+    "04-cup/held.npy": "df3175a1dfbf773e25f1472ebe3ecdbc069aa43a3d6568616d2e816ab3c7c5a4",
+    "04-cup/lift.png": "bb54d2d951ed1e2ba8ecd67f12d7a0b0c8940a383a0630af915d79c6baf00bba",
+    "04-cup/place.png": "297457703455f6dd4c1f85c4809c83c85473f8f65480bc49cb84f0487a6db67e",
+    "04-cup/reach.png": "1a1d45e3616876eef7821be7b4d304e8e9c17a6e0a029fda56bf28ffe5a7e05f",
+    "05-box/carry.png": "09e9c268a284840746f26814de33fca6c3b56175caf7d91b41d16d466b6aeac3",
+    "05-box/grasp.png": "c7b4aa5c242f6cf979be424bae0690ebbd38b4eaca09b80760838273da142e6e",
+    "05-box/held.npy": "c20288ae9feb63e46a9a290022233c83a5fe8827e9510139f6975facb605b72c",
+    "05-box/lift.png": "984089a64ce86a1bbb5653ea98d838018f9c609c88207b6b89ecfe0ab6d8b9ad",
+    "05-box/place.png": "e0c48df6df5ad0d650f7a196e13d04e0eac12509ac3a0dd16d5a69a03bffd78c",
+    "05-box/reach.png": "27bb65554d1de89ca15afd3165eeabf7adafe687f29a6d62fa0dccb279307720",
+    "05-cube/carry.png": "e926c3a145b5a02191d53e678b396f76cafad83c942f8d7f10d701ddb3983487",
+    "05-cube/grasp.png": "a2ff5bcbeca2e6b820d62bd6cc25c13e6667d945b2e7f0fd58adfa1197984940",
+    "05-cube/held.npy": "51b6a9ba97f1c9cc4e822a68df3989d0b586e2850f9e5bc8b72ad1a294cdc3bc",
+    "05-cube/lift.png": "04b4a6b0ef38b69f69486d0f1dee4d59bceb324ba45f7c47598f089d528cda71",
+    "05-cube/place.png": "5e45235f4a9eca2b77a198c5e3815554cb1e0cc8e4333c89c5208f481ce83614",
+    "05-cube/reach.png": "75cff949df04e4b15cf43c850903073ad3a90fe888561a2e62b47742f7d15688",
+    "05-cup/carry.png": "f759ac9cf41e40d14d4d8b46b38434b756306b6703f4aab4719db95fad0a33cc",
+    "05-cup/grasp.png": "d3ea22e005e2a1d929d105e120f143712a32790497d51e5cea1023fc9127e531",
+    "05-cup/held.npy": "531a196a9b75e0635164c1e5b4465fe0bc348f57a288591ae50ca89aea2dcda6",
+    "05-cup/lift.png": "9faa6cfb02542b0b926966deb239140394b732daf14f8af6cee8d53b5b01aec7",
+    "05-cup/place.png": "c073b74e42262c1d890838dd9164ee063edd203b0031b91afa35888d8202a0e4",
+    "05-cup/reach.png": "22d4a70b2b1954758c3fe47ef9057d8535473e763df167ef92fc381508ad818a",
+    "06-box/carry.png": "2a4ccf9d876d9866527f90c134e83508b76253b9c7f8bd4b14b997718eb683e7",
+    "06-box/grasp.png": "1e78d991e90504f6197e0e9c3da8c5aa5e42358aa494ff9ea6be3aa51379c8a1",
+    "06-box/held.npy": "d5d3eeb76c8228dfd43fa4b5f32acb006bce660023b25f5bc45bcaaf72546e7d",
+    "06-box/lift.png": "87483fb6880d2404dd2bbe0e69bfa6f582bf422149440b8c5615d97b26f6e00f",
+    "06-box/place.png": "93ab37d0e66d940e86536806ada8f5e45370c1055beb3da9f7fd6b81d1189546",
+    "06-box/reach.png": "94e18df3bc1d568e711d30e15780940c3b98cd027cab11970a9c49066e98df1b",
+    "06-cube/carry.png": "6723a59a7c9f74b9d5eb2ffd369b774529ad06848e850db017cb6b87c1b52366",
+    "06-cube/grasp.png": "03b32b5ec1ee57f069251846bd33ed38e7a043b15406e13ef054c5ef80e7daf0",
+    "06-cube/held.npy": "46f4e7b48b8a432b130cff3959da453113c03fbca90ef73ef83e5d935c814bdd",
+    "06-cube/lift.png": "0d941a70d4f6edf00e44920c2da76451004db3310ea6b3548bf10a96636f15b7",
+    "06-cube/place.png": "28cf9ca49512af62e23858515a6f6c20ac484af775d68b44f8594dff8a4f26dd",
+    "06-cube/reach.png": "92ce2b8f59973f4870439d1f5b9f87a463af008b1d25238cdf335b291e08cfa2",
+    "06-cup/carry.png": "10af2b7baaba53ce2bb2a0d8f6884c4d4dba7e9662cc2a421409f82ecb2d5440",
+    "06-cup/grasp.png": "52a6e6cd758826a2f063d825e8c19eca3a4e066206468b371b1833f5ff31e2ff",
+    "06-cup/held.npy": "a08c428f82f0e6ffa6f8abc5c4f7cf69e9e0ea31198fbb023f52107a2ac8406e",
+    "06-cup/lift.png": "52278bb1e57e7d75374010a987db516c81f658ff31d2b063dab1c701cd4b5883",
+    "06-cup/place.png": "30e80a410359075f813849d57eebd68bc24192b406f16f7efcec7ec3c0d83356",
+    "06-cup/reach.png": "083f75af3a4341a12b9be6447ea75699a572b6e87e4a721e32f54a1bccf332d7",
+    "07-box/carry.png": "101035b54c0cf4d5003e8615d8fd7e794def38f8c1d1bbd3950b3b365842d651",
+    "07-box/grasp.png": "32839a3704c34c066b76f18b1b013e53d0ce7384f0477ec95805baaa9dfb366f",
+    "07-box/held.npy": "37a5413e43df6d91b9a387786524404d9f69c3efafc41bd996e73bb770853923",
+    "07-box/lift.png": "3fb1fb93f55a9e4c380c1d93417c185ce2ba7c882f8af77982e33ac5096340ba",
+    "07-box/place.png": "adebebf4059e34e200b63f401b88d56f75b669111a739d5ede27750f57001a46",
+    "07-box/reach.png": "3f4396f6c085189ec724c94b68e9a4df03cb449582f24bcbf13a27ab119192b6",
+    "07-cube/carry.png": "2d921f2d211b1b43826e3163e939059d6ed8509b10933973904bc1ec29db8e6f",
+    "07-cube/grasp.png": "0f16460e92677d6c83989711693914784dfb118b030710f02d21208fd84eebaa",
+    "07-cube/held.npy": "87dfb6dc9008ec36c69e6962d0766d04e268fa6fa0221f4faa3234d567b3aed1",
+    "07-cube/lift.png": "ef5ee67710301344db898320f22a4e1fd085e9e91e4763e6c14efd6057ab0773",
+    "07-cube/place.png": "d0bfdcb32a79ec974b525032b3389420fe37a652c0dab30c4bdaefc5f900cb97",
+    "07-cube/reach.png": "41595a74cd77c47a4990b767371e264a140329296382244d72329997450b0864",
+    "07-cup/carry.png": "c19963d39eedb564f341d4eb7eca80785db4e6e7e89ee75627c31a667d092d7d",
+    "07-cup/grasp.png": "4b31a08734296c38e7f7c272681da49b8c585b0f435a688ae5407f34edc35e07",
+    "07-cup/held.npy": "250256eb03b78be22befe40cfed4c6f07bab3b9cd3c8e07d057abf2c60e14fd2",
+    "07-cup/lift.png": "2620e9d984d5f5c462b8a4122647a033f6d8ea5804e1e77eaeb2dd57eb1fe673",
+    "07-cup/place.png": "245f9813ac14f6badd722a430d52a0c88601aabd28e28fb7e10f420b0774eb37",
+    "07-cup/reach.png": "a58d576001a82b02ded1540041312a38e1bf74784d08fc82098c005886c251fd",
+    "08-box/carry.png": "a88d8a249a8a1fe74ef4430b9fc1a17b6b3252bd884379b4b6d0967208ea0200",
+    "08-box/grasp.png": "a0c235eebb884ba2fc4e65d9f146441c397cd52cb6f15c4dc467df8275f274a4",
+    "08-box/held.npy": "37acc40564a1ab8dacf5f70571cb2849dd555d05477399ac4bd86ab809051f79",
+    "08-box/lift.png": "80debb9b712487010c94055e28c3dbabaaf2d12c5e40c86a36a9419c7fa7cf13",
+    "08-box/place.png": "22ffb09d8d870aef63adfe767a06982b564720ff01a9aa9ed33819508df33f6a",
+    "08-box/reach.png": "83c5b9f677bdb206b76abc09b22c9a5b854c9642b22ecb5d601760937fe640d9",
+    "08-cube/carry.png": "a070cd6aa99558ba0544b46cc9f318043710e3ee4059ff9755b5b08bc6c720bf",
+    "08-cube/grasp.png": "99ac1b0d7472cf4939430a69a1e0b723078f37e8a966dd728853583b5fd393c2",
+    "08-cube/held.npy": "ede149e8c63ee8a1cd409d8cd44a363f03be70cb7ccd96fdb23ee4b12f2c9271",
+    "08-cube/lift.png": "dc1047487598e090d26584da55be4068e31788cde35e47de124a3b69cec3dcc4",
+    "08-cube/place.png": "769833ff7b14c17b7f21406ec09a5747868d21ee0df900dce2deb022c1c5fbd9",
+    "08-cube/reach.png": "a47af6fe7a6353cf93d388041c2793c9c43710b674a218f276ee23dada2f16e8",
+    "08-cup/carry.png": "d49b3ba06c59fbf5f1c816c1e5652bc5dbf6a75ee00124717e2c4fb8af43bdef",
+    "08-cup/grasp.png": "09526e5f342afc5af56029fd1c9ab36d5c68fc6bd1d63b5454d8506b4d597107",
+    "08-cup/held.npy": "e58044550d4958dafbaeb83d9b16349a2dcbfd50794c5c522b5625df905ea108",
+    "08-cup/lift.png": "507ece40c57f8d753def8ee8d0a63bf018e8f7fb7047668305a5970fc51b214d",
+    "08-cup/place.png": "59ad087b531e7e1caee7c99af6f4b1c7777c24fccfa5cbe752056acf744124c9",
+    "08-cup/reach.png": "ca3f718251486d7e76eb66fcc97687f702d33a8aa15cf9492606d29f3b9ae451",
+    "09-box/carry.png": "e7def7063f6e83eb498b23a7fbe2358dd4e539540e73b2fd6ea5342b164798dd",
+    "09-box/grasp.png": "6bf69ee0b040413dd08135c0d5f7c61a9da9f913247643cbc2499de3fc5c89d7",
+    "09-box/held.npy": "97b7a56e9706076c29c1927084e0f71e1accf05e426d96da659142eecb0de0cc",
+    "09-box/lift.png": "cd3aba3f5e50f687e5dd133bb633425d409616420d56e9bf6b6a424f4c9448c8",
+    "09-box/place.png": "495bd05319d1c470b2e4cf8429cfb7691f65510c22a8a080d59499ccb1114cf4",
+    "09-box/reach.png": "fa5d835873ed7b2c1e388f3d57d9da21e2fe5a9905fba02b5dd28e3a01cf7497",
+    "09-cube/carry.png": "5cd66800e18a89d6edc3a33eb2335fe7b78b317917077c53384faaf88589a85c",
+    "09-cube/grasp.png": "def042e871ad36e050dc3b89247b7ad96e0dd26c76c7a20661e4866600c4d70d",
+    "09-cube/held.npy": "34960f49487fb5007c0a48621108dc673fce4682f9fe31392a8b502df7c894d4",
+    "09-cube/lift.png": "e2e1fdab2ba6a6bd7cfd9ea06e4053d577f4c07def151837fd689b7397c81d91",
+    "09-cube/place.png": "13d7bea723964e1feacaa0af1cc204fc2818bbf24832177d22cc0437533474d0",
+    "09-cube/reach.png": "ef5aa8a5d8ef05037fab110b5471994975c072ef6360a857baef217e0cf5f149",
+    "09-cup/carry.png": "49b8ce10ebb7ff5c4b87dead3931caba6cfa8a7e78527b711c6ffba0d82d9df0",
+    "09-cup/grasp.png": "335a3498085bfab60e3a93852710fc8da7871bce149fcf9fd58e3d70d3972a65",
+    "09-cup/held.npy": "30b5f4006f9e6fcba18ac8b72739e1294789f687f79b6f2b80635e14a2e08857",
+    "09-cup/lift.png": "914ea4bda9ff17e015145ad89e2ed5c0d2ef6ed803031d3292727614f13ccbfb",
+    "09-cup/place.png": "bbe1ac129f8c9c296634843dc945b5d0e01dfb3d54f2cdd1e45e8aee8f063353",
+    "09-cup/reach.png": "ca4ef2aefa64056be4b3bb734fa453654f74e43bd9d592bcd4bd9feaee3cfe12",
+    "10-box/carry.png": "387d965a31bfde47f9784b1ddae92757de01bdd648d6b6cdd380f41f9f6b1010",
+    "10-box/grasp.png": "40b3e3ea0528172429749b2254b595617505f5b4b348715d74e7da9b8fd82b25",
+    "10-box/held.npy": "7ea5c09a56ca9931042225d24cf72cb8ee59fbf4e5568cea22feb4b58dae583d",
+    "10-box/lift.png": "d45081eabc3e07efc9dcfe3cc268ca66ca7f88338cbd2640454e868c99f7e3bd",
+    "10-box/place.png": "7dcb41cc274611f24e5cbf6d5c5adaf903c38c2e091881b1bea477a08f6a281c",
+    "10-box/reach.png": "b3f9cec2c0669d3e86927497df8dcf1acb15f24dc33412bf33b9def96f39155a",
+    "10-cube/carry.png": "de5cf641fb092ec0a96ab9532598bf0ce624e6b00e08f3c2c06b0e773830e6d1",
+    "10-cube/grasp.png": "1192f4296b0afb813e345bde65fe68a05091d2d5fd62008b119244061c9e5697",
+    "10-cube/held.npy": "974705e35ec68701847c8f561450636a510e328559bccc12c1aa2f7739313450",
+    "10-cube/lift.png": "795824668c0e5a519b2ad1263112a693038ef61ba3e549bba0cd89e6115704ac",
+    "10-cube/place.png": "bbaafd57dc59b68a74de845816cc8960e59221df63d2871ffb10f8fbcd48c7fb",
+    "10-cube/reach.png": "6e8396e6635c911522a8ad3ab401675ebb0056a821d87f23dc72f5a333c5696d",
+    "10-cup/carry.png": "f5797a9144c0aee5e64a49f90737ec6c854e6f14a5f9c00ad90bc1b0cb5672a1",
+    "10-cup/grasp.png": "c9a05c7ad97e944ae2612b38bb1684471acdcbd116b2eaeb9accd970136c6583",
+    "10-cup/held.npy": "0a4d04961b8217604a44ebdae60f7eb466fdd63f30969fbc30f7bea166c528d8",
+    "10-cup/lift.png": "8523672dad44c5170faa1eec1a16e814fe65e8bccb2e68ce7929945307427794",
+    "10-cup/place.png": "07c5ef0469d6c4e2b8d96158eaa9ee590748407a5214a435e06be2710bf9460b",
+    "10-cup/reach.png": "66c482f24664df803b9e6962a59f6797ccd920948af59802d7c2ad0b13e559b0"
+  }
+}

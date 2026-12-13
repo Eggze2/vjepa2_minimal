@@ -1,4 +1,4 @@
-"""Collect time-aligned MuJoCo Panda camera observations and Cartesian commands."""
+"""Generate offline training data with the Franka arm and Robotiq hand."""
 
 import argparse
 import json
@@ -6,7 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from franka_demo.physics import GRASP_Z, Scene
+from franka_demo.objects import OBJECTS
+from franka_demo.physics import Scene
 
 
 STEP_SECONDS = 0.4
@@ -17,7 +18,9 @@ def collect(directory, rng, image_size):
     source = np.array([rng.uniform(.46, .52), sign * rng.uniform(.06, .105)])
     target = np.array([rng.uniform(.46, .52), -sign * rng.uniform(.06, .105)])
     lift = rng.uniform(.135, .166)
-    scene = Scene(source, target, render_size=image_size, camera_azimuth=-45.)
+    kind = str(rng.choice(tuple(OBJECTS)))
+    grasp_z = OBJECTS[kind].grasp_z
+    scene = Scene(source, target, render_size=image_size, kind=kind)
     try:
         frames = [scene.rgb()]
         states = [scene.state()]
@@ -27,10 +30,10 @@ def collect(directory, rng, image_size):
         # Each subdivision is one issued command and one measured transition.
         # The free cube moves only through the MuJoCo dynamics and finger contacts.
         targets = [
-            (source, .145, False, 3), (source, GRASP_Z, False, 4),
-            (source, GRASP_Z, True, 2), (source, lift, True, 5),
-            (target, lift, True, 6), (target, GRASP_Z + .002, True, 4),
-            (target, GRASP_Z + .002, False, 2), (target, .16, False, 4),
+            (source, .145, False, 3), (source, grasp_z, False, 4),
+            (source, grasp_z, True, 2), (source, lift, True, 5),
+            (target, lift, True, 6), (target, grasp_z + .002, True, 4),
+            (target, grasp_z + .002, False, 2), (target, .16, False, 4),
         ]
         for xy, z, closed, subdivisions in targets:
             waypoints = np.linspace(scene.tcp, np.r_[xy, z], subdivisions + 1)[1:]
@@ -55,6 +58,7 @@ def collect(directory, rng, image_size):
             "states": f"{directory.name}/states.npy",
             "actions": f"{directory.name}/actions.npy",
             "time_s": f"{directory.name}/time_s.npy",
+            "object": kind,
             "source_xy_m": source.tolist(),
             "target_xy_m": target.tolist(),
         }
