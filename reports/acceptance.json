@@ -1,0 +1,389 @@
+{
+  "architecture": "Meta V-JEPA 2 ViT-g/16, 256 px, 40 encoder blocks, 12 masked predictor blocks, 24 AC predictor blocks",
+  "model_parity_on_reference_inputs": {
+    "preprocess_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "encoder_max_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ac_one_and_two_frame_history_max_abs": [
+      0.0,
+      0.0
+    ],
+    "device": "NVIDIA GeForce RTX 2070"
+  },
+  "regression_tests": {
+    "passed": 16,
+    "distributed": "two CPU Gloo processes, checkpoint and resumed parameters and exports compared"
+  },
+  "full_size_cpu_adamw_updates": {
+    "pretrain": {
+      "dtype": "float32",
+      "batch_size": 1,
+      "input_shapes": {
+        "video": [
+          1,
+          3,
+          16,
+          256,
+          256
+        ]
+      },
+      "trainable_parameters": 1034553728,
+      "loss": {
+        "loss": 0.8527565598487854
+      },
+      "gradient_tensors": 636,
+      "nonzero_gradient_tensors": 636,
+      "frozen_no_grad": true,
+      "frozen_versions_unchanged_by_adamw": true,
+      "total_elapsed_s": 23.181765933986753,
+      "peak_rss_gib": 22.405059814453125,
+      "ema": {
+        "momentum": 0.99925,
+        "max_abs_update": 7.82310962677002e-08,
+        "max_abs_error_vs_formula": 0.0
+      }
+    },
+    "ac": {
+      "dtype": "float32",
+      "batch_size": 1,
+      "input_shapes": {
+        "video": [
+          1,
+          3,
+          8,
+          256,
+          256
+        ],
+        "states": [
+          1,
+          8,
+          7
+        ],
+        "actions": [
+          1,
+          7,
+          7
+        ]
+      },
+      "trainable_parameters": 305220992,
+      "loss": {
+        "loss": 2.057274103164673,
+        "teacher_forcing_loss": 1.0286861658096313,
+        "rollout_loss": 1.0285879373550415
+      },
+      "gradient_tensors": 298,
+      "nonzero_gradient_tensors": 298,
+      "frozen_no_grad": true,
+      "frozen_versions_unchanged_by_adamw": true,
+      "total_elapsed_s": 19.581240958010312,
+      "peak_rss_gib": 10.779769897460938
+    }
+  },
+  "full_size_two_stage_cli_handoff": {
+    "pretrain": [
+      {
+        "epoch": 1,
+        "train": {
+          "loss": 0.8486651182174683,
+          "samples": 1
+        },
+        "validation": {
+          "loss": 0.7798733711242676,
+          "samples": 1
+        },
+        "optimizer_steps": 1,
+        "lr": 0.000525
+      }
+    ],
+    "ac": [
+      {
+        "epoch": 1,
+        "train": {
+          "loss": 2.269890308380127,
+          "teacher_forcing_loss": 1.1355206966400146,
+          "rollout_loss": 1.1343697309494019,
+          "samples": 1
+        },
+        "validation": {
+          "loss": 1.6811628341674805,
+          "teacher_forcing_loss": 0.8378673195838928,
+          "rollout_loss": 0.8432954549789429,
+          "samples": 1
+        },
+        "optimizer_steps": 1,
+        "lr": 0.000425
+      }
+    ],
+    "frozen_encoder_tensors_exact_after_fp16_export": 484,
+    "exported_tensors": 784,
+    "predicted_shape": [
+      2,
+      256,
+      1408
+    ]
+  },
+  "simulation": {
+    "weights": "released Meta V-JEPA 2-AC in FP16",
+    "torch": "2.9.1",
+    "mujoco": "4.1.0",
+    "gpu": "NVIDIA GeForce RTX 2070",
+    "conditions": "Fixed A/B/C, one attempt each. Model selects Z lift and Y transport. Geometric control handles final XY alignment, placement, gripper and retreat.",
+    "repository_cli": {
+      "command": ".venv/bin/franka-demo --suite --out runs/franka --video",
+      "numpy": "2.2.6",
+      "pillow": "13.0.0",
+      "trials": [
+        {
+          "case": "A",
+          "seed": 74101,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.47472392949955955,
+          "held_lift_mm": 117.66232584212551,
+          "model_y_progress_mm": 175.78043543024958,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "47e10820f431a11d71a49fd2ce64c7d1005403ab61c444a80053a69456bdb2e6"
+        },
+        {
+          "case": "B",
+          "seed": 74102,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.16608720647384484,
+          "held_lift_mm": 118.36279442159754,
+          "model_y_progress_mm": 148.83099072743866,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "971bb97fe49cac4fb7d000cdc41fb9990ec830799b40209427f7efeb33f5fd45"
+        },
+        {
+          "case": "C",
+          "seed": 74103,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.9823049518796144,
+          "held_lift_mm": 130.10301333866036,
+          "model_y_progress_mm": 156.4093569136283,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "6045cb5d176760e9ec07006918445ffae6d88dca9531e28a1eaa55a17f65cbe2"
+        }
+      ],
+      "video_A": {
+        "video": "pick-place.mp4",
+        "trace": "trace.csv",
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "width": 1232,
+        "height": 844,
+        "fps": 20,
+        "frames": 229,
+        "first_sim_time_s": 0.0,
+        "last_sim_time_s": 11.40000000000056,
+        "elapsed_sim_s": 11.40000000000056,
+        "video_duration_s": 11.45,
+        "max_pts_error_s": 6.590283874174929e-13,
+        "preview_frames": [
+          0,
+          93,
+          228
+        ],
+        "sha256": "c6b5980562bccf777748e46f5d06f00f2b0521970faca18f62f064d842602a12"
+      }
+    },
+    "original_demo_entrypoint": {
+      "command": "outputs/franka-demo/pick_place/run.sh --suite --out <new-directory> --video",
+      "numpy": "2.3.0",
+      "pillow": "12.0.0",
+      "renderer": "Mesa software EGL",
+      "trials": [
+        {
+          "case": "A",
+          "seed": 74101,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.47472392950067566,
+          "held_lift_mm": 117.66232584212527,
+          "model_y_progress_mm": 175.78043543024967,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "04f4268f6d109d4a632422a169e953adc4b7f21738614ca84d973ed4b95d9114"
+        },
+        {
+          "case": "B",
+          "seed": 74102,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.1703579740403962,
+          "held_lift_mm": 119.68699239722312,
+          "model_y_progress_mm": 145.77002816667562,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "f13638e3f77de5e52dbff9e5f126f918c5ae9fa00a20a5f346d081d75181241e"
+        },
+        {
+          "case": "C",
+          "seed": 74103,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.8760007277178156,
+          "held_lift_mm": 126.09648108635346,
+          "model_y_progress_mm": 156.34961836596128,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "bce9394a06caef3592e4e90047dd319a47566be23cca238298a12dc526441776"
+        }
+      ],
+      "video_A": {
+        "video": "pick-place.mp4",
+        "trace": "trace.csv",
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "width": 1232,
+        "height": 844,
+        "fps": 20,
+        "frames": 229,
+        "first_sim_time_s": 0.0,
+        "last_sim_time_s": 11.40000000000056,
+        "elapsed_sim_s": 11.40000000000056,
+        "video_duration_s": 11.45,
+        "max_pts_error_s": 6.590283874174929e-13,
+        "preview_frames": [
+          0,
+          93,
+          228
+        ],
+        "sha256": "65e03788e66d4d9d0da7da6d09bd7d90fc66217db2e312a8e91cbd3d45819995"
+      },
+      "import_blocklist": [
+        "app",
+        "src",
+        "notebooks",
+        "official_ac"
+      ]
+    },
+    "uv_locked_cli": {
+      "command": "uv run --no-sync franka-demo --suite --out runs/franka --video",
+      "python": "3.12.11",
+      "uv": "0.12.20",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0",
+      "renderer": "Mesa software EGL",
+      "menagerie_revision": "251ca9e84a27c49f133f9513dae878fa2d2f6f7d",
+      "trials": [
+        {
+          "case": "A",
+          "seed": 74101,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.47472392949955955,
+          "held_lift_mm": 117.66232584212551,
+          "model_y_progress_mm": 175.78043543024958,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "47e10820f431a11d71a49fd2ce64c7d1005403ab61c444a80053a69456bdb2e6"
+        },
+        {
+          "case": "B",
+          "seed": 74102,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.17035797401901534,
+          "held_lift_mm": 119.68699239722338,
+          "model_y_progress_mm": 145.7700281666759,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "6278a4944ecfb59403169688778d98ad97e180315086bd4d0dc301d03e96467d"
+        },
+        {
+          "case": "C",
+          "seed": 74103,
+          "success": true,
+          "checks": {
+            "lifted_in_bilateral_grip": true,
+            "released_and_clear": true,
+            "settled_on_table": true,
+            "within_target": true
+          },
+          "final_error_mm": 0.8760007277086163,
+          "held_lift_mm": 126.09648108635346,
+          "model_y_progress_mm": 156.34961836596167,
+          "model_actions": 7,
+          "peak_torch_allocated_mib": 2695.80859375,
+          "trace_sha256": "6ed58cf1a7b356335226f5d1c4c7d3cbcd1f2dd11bc16346d19bf1a35abd9b9d"
+        }
+      ],
+      "video_audit": {
+        "video": "pick-place.mp4",
+        "trace": "trace.csv",
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "width": 1232,
+        "height": 844,
+        "fps": 20,
+        "frames": 229,
+        "first_sim_time_s": 0.0,
+        "last_sim_time_s": 11.40000000000056,
+        "elapsed_sim_s": 11.40000000000056,
+        "video_duration_s": 11.45,
+        "max_pts_error_s": 6.590283874174929e-13,
+        "preview_frames": [
+          0,
+          93,
+          228
+        ],
+        "sha256": "7fc2314623c67a6d90089b728dc2e7770d646a5a9c81ca779bb5695ec7f4473f"
+      }
+    }
+  }
+}

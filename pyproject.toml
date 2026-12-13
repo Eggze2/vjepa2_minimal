@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vjepa2-minimal"
+version = "0.1.0"
+description = "V-JEPA 2 video pretraining, action-conditioned prediction and visual planning"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.4", "numpy", "scipy", "safetensors"]
+
+[project.optional-dependencies]
+video = ["opencv-python-headless"]
+franka = ["mujoco==4.1.0", "Pillow"]
+test = ["pytest"]
+
+[project.scripts]
+vjepa2-train = "vjepa2.training.cli:main"
+franka-demo = "franka_demo.run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+license-files = ["LICENSE-Meta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

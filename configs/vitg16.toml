@@ -1,0 +1,54 @@
+# Meta's ViT-g/16 256 px pretraining and DROID post-training model sizes.
+[data]
+crop_size = 256
+pretrain_frames = 16
+ac_frames = 8
+window_stride = 1
+pretrain_augmentation = { scale = [0.3, 1.0], aspect_ratio = [0.75, 1.35], horizontal_flip = true }
+ac_augmentation = { scale = [1.777, 1.777], aspect_ratio = [0.75, 1.35], horizontal_flip = false }
+
+[encoder]
+use_activation_checkpointing = true
+embed_dim = 1408
+depth = 40
+num_heads = 22
+mlp_hidden_dim = 6144
+patch_size = 16
+tubelet_size = 2
+
+[masked_predictor]
+use_activation_checkpointing = true
+predictor_embed_dim = 384
+depth = 12
+num_heads = 12
+# The 16-frame training recipe allocates two mask tokens for each of three data sources.
+num_mask_tokens = 6
+
+[action_predictor]
+use_activation_checkpointing = true
+predictor_embed_dim = 1024
+depth = 24
+num_heads = 16
+
+[pretrain]
+epochs = 800
+batch_size = 24
+lr = 0.000525
+start_lr = 0.0001
+final_lr = 0.000525
+warmup_epochs = 40
+weight_decay = 0.04
+precision = "bfloat16"
+ema = 0.99925
+
+[action_conditioned]
+epochs = 315
+batch_size = 8
+lr = 0.000425
+start_lr = 0.000075
+final_lr = 0.0
+warmup_epochs = 15
+weight_decay = 0.04
+precision = "bfloat16"
+auto_steps = 2
+anneal_epochs = 15
