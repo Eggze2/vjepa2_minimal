@@ -2,6 +2,14 @@
 
 Run a Franka Panda pick-and-place experiment in MuJoCo using the released V-JEPA 2-AC weights. The local PyTorch package implements the ViT-g/16 encoder, masked prediction, action-conditioned (AC) prediction and cross-entropy method (CEM) planning. The demo uses these modules directly. [Paper](https://arxiv.org/abs/2506.09985) · [Meta reference implementation](https://github.com/facebookresearch/vjepa2) · [Source guide](#source-guide) · [Training](#train-both-stages)
 
+## Franka demo
+
+**Trial A at 1× simulation speed** · 20 fps · 11.45 s · [Download the original MP4](docs/media/pick-place.mp4?raw=true)
+
+![Franka Panda grasps the red cube, lifts it, moves it to the green target, releases it and retracts. The side panel shows simulation time, control source and placement error.](docs/media/pick-place.webp)
+
+The preview shows all 229 frames, from the initial pose until the cube settles **0.475 mm** from the target center. [Compare trial results](#acceptance-results)
+
 **What the model controls.** Given a camera image, a goal image and the measured hand state, CEM compares the visual consequences of candidate motions. It selects signed Z movements during lifting and signed Y movements during transport. The task code supplies the stage goals and known cube coordinates. Geometry and gripper controllers handle approach, grasp, residual XY alignment, placement, release and retraction. The simulation scores the settled cube after release.
 
 ## Deploy from a clean machine
