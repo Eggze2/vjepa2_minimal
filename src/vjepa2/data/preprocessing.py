@@ -29,9 +29,12 @@ def _training_crop(height, width, scale, aspect_ratio):
     return (height - h) // 2, (width - w) // 2, h, w
 
 
-def preprocess_video(frames, crop_size=256, *, augmentation=None):
+def preprocess_video(frames, crop_size=256, *, augmentation=None, unit_range=False):
     """Convert RGB frames [T,H,W,3] in [0,255] to normalized [3,T,H,W]."""
     pixels = torch.asarray(frames, dtype=torch.float32, copy=True).permute(3, 0, 1, 2)
+    # JEPA-WMs rescales before interpolation. The original AC transform stays in [0,255].
+    if unit_range:
+        pixels.div_(255)
     height, width = pixels.shape[-2:]
     if augmentation is None:
         h = w = min(height, width)
@@ -42,6 +45,7 @@ def preprocess_video(frames, crop_size=256, *, augmentation=None):
     resized = F.interpolate(crop, size=(crop_size, crop_size), mode="bilinear", align_corners=False)
     if augmentation is not None and augmentation["horizontal_flip"] and np.random.uniform() < 0.5:
         resized = resized.flip((-1,))
-    mean = resized.new_tensor([0.485, 0.456, 0.406]).view(3, 1, 1, 1) * 255
-    std = resized.new_tensor([0.229, 0.224, 0.225]).view(3, 1, 1, 1) * 255
+    scale = 1 if unit_range else 255
+    mean = resized.new_tensor([0.485, 0.456, 0.406]).view(3, 1, 1, 1) * scale
+    std = resized.new_tensor([0.229, 0.224, 0.225]).view(3, 1, 1, 1) * scale
     return (resized - mean) / std

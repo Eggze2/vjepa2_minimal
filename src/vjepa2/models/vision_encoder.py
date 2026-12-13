@@ -24,20 +24,21 @@ class VisionEncoder(nn.Module):
 
     def __init__(
         self, embed_dim=1408, depth=40, num_heads=22, mlp_hidden_dim=None,
-        patch_size=16, tubelet_size=2, use_activation_checkpointing=False,
+        patch_size=16, tubelet_size=2, use_activation_checkpointing=False, use_sdpa=True,
     ):
         super().__init__()
         self.embed_dim = embed_dim
         self.num_heads = num_heads
         self.patch_size = patch_size
         self.tubelet_size = tubelet_size
+        self.use_sdpa = use_sdpa
         self.use_activation_checkpointing = use_activation_checkpointing
         self.axis_width = rotary_axis_width(embed_dim, num_heads)
         self.patch_embed = TubeletEmbedding(embed_dim, patch_size, tubelet_size)
         if mlp_hidden_dim is None:
             mlp_hidden_dim = 6144 if embed_dim == 1408 else 4 * embed_dim
         self.blocks = nn.ModuleList(
-            TransformerBlock(embed_dim, mlp_hidden_dim, RotaryAttention(embed_dim, num_heads))
+            TransformerBlock(embed_dim, mlp_hidden_dim, RotaryAttention(embed_dim, num_heads, use_sdpa))
             for _ in range(depth)
         )
         self.norm = nn.LayerNorm(embed_dim, eps=1e-6)
@@ -51,6 +52,9 @@ class VisionEncoder(nn.Module):
             indices = torch.arange(tokens.shape[1], device=tokens.device)
         else:
             tokens = gather_tokens(tokens, indices)
+        if not self.use_sdpa:
+            # JEPA-WMs evaluates spatial RoPE phases in floating-point grid coordinates.
+            indices = indices.float()
         frequencies = grid_frequencies(indices, grid, self.axis_width, tokens.dtype)
         tokens = run_blocks(self.blocks, tokens, frequencies,
                            checkpoint_activations=self.use_activation_checkpointing)

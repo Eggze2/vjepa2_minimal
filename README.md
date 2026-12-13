@@ -201,6 +201,42 @@ Open `runs/study/index.html` locally. Expand a trial to see the goal, observatio
 | `wall-clock.mp4` | The latest available observer frame at each 50 ms of elapsed time. The wall clock advances during model computation. |
 | `video_audit.json`, `preview.png` | Timing checks and hashes for both movies, plus three stills. |
 
+## Load V-JEPA 2-AC (fixed) from JEPA-WMs
+
+The [JEPA-WMs DROID checkpoint](https://github.com/facebookresearch/jepa-wms/tree/13cf1d9c7e476f53c17714d2e0f1dc239a883ce0#v-jepa-2-acfixed-baseline-model) takes one seven-dimensional action per frame and omits the hand-state token. The [converter](src/vjepa2/convert_jepa_wms.py) pairs this predictor with the ViT-g/16 pretraining encoder and saves both networks and their configuration in one FP16 file. The registered Franka study still uses the original weights from step 5.
+
+After setup steps 1–2, run these commands from the project root. Allow about 23 GB for the two downloads and the export.
+
+```bash
+weights=runs/assets/jepa-wms
+mkdir -p "$weights"
+curl -fL --retry 3 -C - -o "$weights/vitg.pt" \
+  https://dl.fbaipublicfiles.com/vjepa2/vitg.pt
+curl -fL --retry 3 -C - -o "$weights/vjepa2_ac_droid.pth.tar" \
+  https://dl.fbaipublicfiles.com/jepa-wms/droid_vj2ac_noprop.pth.tar
+echo "c08425152bf3eee07641654511666c63b1111734432890883989ad2d9b3ba3a6  $weights/vjepa2_ac_droid.pth.tar" | sha256sum -c -
+uv run --no-sync python -m vjepa2.convert_jepa_wms \
+  --encoder "$weights/vitg.pt" \
+  --predictor "$weights/vjepa2_ac_droid.pth.tar" \
+  --output "$weights/vjepa2_ac.safetensors"
+```
+
+Load the export directly to predict one future patch grid from a single RGB frame and a seven-dimensional action. This CPU example uses a blank frame and a zero command to check the interface.
+
+```bash
+uv run --no-sync python - <<'PY'
+import numpy as np
+import torch
+from vjepa2.world_model import VJEPA2AC
+
+model = VJEPA2AC(device="cpu", weights="runs/assets/jepa-wms/vjepa2_ac.safetensors")
+frame = np.zeros((256, 256, 3), dtype=np.uint8)
+history = model.encode(frame)[:, None]
+prediction = model.predict_history(history, torch.zeros(1, 1, 7))
+print(prediction.shape)  # [1, 1, 256, 1408]
+PY
+```
+
 ## Registered evaluation
 
 The [protocol](src/franka_demo/protocol.py) specifies ten different placements, initial hand positions and seeds. Each layout contributes one free-space reach plus grasp, carry and pick-and-place for **each** shape. That yields 100 trials, 1,120 planning calls and 8,960,000 scored samples before the extra measurement of the final mean. The registered trials all use the paper budget. At around 101 s per call on the tested RTX 2070, allow roughly 32 hours of computation, plus rendering and exports. Keep plenty of disk space for 200 videos and the candidate logs. Use the same terminal as in setup step 6 or source `runs/env.sh` again from the project root.

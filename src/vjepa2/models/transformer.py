@@ -82,10 +82,11 @@ def rotate_grid(x, frequencies):
 
 
 class RotaryAttention(nn.Module):
-    def __init__(self, dim, num_heads):
+    def __init__(self, dim, num_heads, use_sdpa=True):
         super().__init__()
         self.num_heads = num_heads
         self.head_dim = dim // num_heads
+        self.use_sdpa = use_sdpa
         self.qkv = nn.Linear(dim, 3 * dim)
         self.proj = nn.Linear(dim, dim)
 
@@ -94,7 +95,12 @@ class RotaryAttention(nn.Module):
         return projections.permute(2, 0, 3, 1, 4).unbind(0)
 
     def attend(self, q, k, v, mask=None):
-        out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+        if self.use_sdpa:
+            out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+        else:
+            # JEPA-WMs uses explicit softmax for the unmasked ViT-g encoder.
+            logits = (q @ k.transpose(-2, -1)) * self.head_dim**-0.5
+            out = logits.softmax(dim=-1) @ v
         return self.proj(out.transpose(1, 2).flatten(2))
 
     def forward(self, tokens, frequencies):
